@@ -1,0 +1,4182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SMART AI ENGLISH</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7ff;
+            color: #222;
+        }
+
+        /* ===== HEADER ===== */
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 25px 45px;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        header p {
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        /* ===== NAVIGATION ===== */
+
+        nav {
+            background: white;
+            padding: 15px 35px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        nav button {
+            border: none;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 11px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* ===== MAIN ===== */
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO ===== */
+
+        .hero {
+            background: linear-gradient(135deg, #ffffff, #eef2ff);
+            border-radius: 25px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            color: #4338ca;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            margin-top: 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .start-btn:hover {
+            background: #3730a3;
+        }
+
+        .ai-box {
+            font-size: 80px;
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        /* ===== STATS ===== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .stat-icon {
+            font-size: 25px;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4338ca;
+            margin-top: 5px;
+        }
+
+        .stat-name {
+            color: #777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* ===== PROGRESS ===== */
+
+        .progress-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .progress-box h3 {
+            color: #4338ca;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            border-radius: 20px;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== LEARNING CARDS ===== */
+
+        .section-title {
+            margin-bottom: 15px;
+            color: #4338ca;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #4338ca;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 800px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="professional-dashboard-theme">
+:root{
+  --brand:#5140c9;--brand-dark:#30258f;--brand-light:#eeeaff;
+  --ink:#211d55;--muted:#77749b;--line:#e8e5fb;--surface:#fff;
+  --page:#f5f4ff;--shadow:0 8px 24px rgba(62,48,150,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0!important;background:var(--page)!important;color:var(--ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;min-height:100vh}
+/* Persistent left navigation */
+header{position:fixed!important;inset:0 auto 0 0!important;width:236px!important;height:210px!important;padding:30px 22px 18px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important;background:linear-gradient(160deg,#4033b4 0%,#292174 100%)!important;color:#fff!important;z-index:1002!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+header h1{font-size:23px!important;line-height:1.15!important;letter-spacing:.2px!important;margin:0 0 10px!important;color:#fff!important}
+header p{font-size:13px!important;line-height:1.5!important;color:#dedaff!important;margin:0!important;max-width:175px}
+nav{position:fixed!important;left:0!important;top:210px!important;bottom:0!important;width:236px!important;padding:14px 14px 28px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;background:linear-gradient(180deg,#292174 0%,#302783 100%)!important;z-index:1001!important;overflow-y:auto!important;border:0!important;box-shadow:none!important}
+nav button{width:100%!important;min-height:46px!important;padding:11px 15px!important;text-align:left!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#eeecff!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;transition:background .2s,transform .2s!important}
+nav button:hover,nav button:focus-visible{background:rgba(255,255,255,.13)!important;transform:translateX(2px)}
+main#content{width:auto!important;max-width:1500px!important;margin:0 0 0 236px!important;padding:30px clamp(22px,3vw,48px) 42px!important;min-height:calc(100vh - 48px)!important}
+footer{margin-left:236px!important;padding:18px!important;color:#9692b6!important;font-size:12px!important;text-align:center!important;background:transparent!important}
+/* Home hero */
+.hero{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;min-height:285px!important;padding:38px 42px!important;margin:0 0 22px!important;border:1px solid #e7e3ff!important;border-radius:22px!important;background:linear-gradient(112deg,#e8e7ff 0%,#f8f7ff 58%,#e7e4ff 100%)!important;box-shadow:var(--shadow)!important;overflow:hidden!important}
+.hero:after{content:"";position:absolute;width:340px;height:340px;right:8%;top:-180px;border-radius:50%;background:rgba(255,255,255,.38);pointer-events:none}
+.hero-text{position:relative;z-index:1;max-width:650px!important}
+.hero h2{font-size:clamp(30px,3.2vw,46px)!important;line-height:1.12!important;color:#211b66!important;margin:0 0 15px!important;font-weight:800!important;letter-spacing:-1px}
+.hero p{font-size:16px!important;line-height:1.65!important;color:#55517e!important;max-width:510px;margin:0 0 12px!important}
+#userInfo{margin:0 0 15px!important;color:#6b668d!important;font-size:13px!important}
+#userInfo button{margin-top:5px!important}
+.start-btn{padding:13px 23px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#6654ed,#4934c7)!important;color:white!important;font-weight:700!important;font-size:14px!important;box-shadow:0 7px 16px rgba(81,64,201,.22)!important}
+.ai-box{position:relative!important;z-index:1;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 190px!important;width:190px!important;height:190px!important;border-radius:26px!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 12px 28px rgba(78,62,174,.12)!important;font-size:86px!important}
+/* Metrics */
+.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin:0 0 22px!important}
+.stat{min-height:122px!important;padding:20px 18px!important;display:grid!important;grid-template-columns:52px 1fr!important;grid-template-rows:1fr 1fr!important;column-gap:13px!important;align-items:center!important;text-align:left!important;border:1px solid var(--line)!important;border-radius:17px!important;background:#fff!important;box-shadow:var(--shadow)!important}
+.stat-icon{grid-row:1/3!important;grid-column:1!important;width:50px!important;height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:15px!important;background:#f0edff!important;font-size:25px!important;margin:0!important}
+.stat-number{grid-column:2!important;grid-row:1!important;font-size:27px!important;line-height:1!important;font-weight:800!important;color:var(--brand)!important;margin:0!important}
+.stat-name{grid-column:2!important;grid-row:2!important;font-size:13px!important;color:var(--muted)!important;margin:3px 0 0!important}
+/* Progress panel */
+.progress-box{margin:0 0 26px!important;padding:22px 25px!important;border:1px solid var(--line)!important;border-radius:17px!important;background:#fff!important;box-shadow:var(--shadow)!important}
+.progress-box h3{font-size:18px!important;color:var(--ink)!important;margin:0 0 17px!important}
+.progress-bar{height:11px!important;border-radius:20px!important;background:#eeecfb!important;overflow:hidden!important}
+.progress-fill{height:100%!important;border-radius:20px!important;background:linear-gradient(90deg,#6554e8,#9b8cfb)!important}
+.progress-text{margin-top:10px!important;font-size:13px!important;color:var(--muted)!important}
+.section-title{font-size:21px!important;color:var(--ink)!important;margin:0 0 15px!important;font-weight:800!important}
+.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.card{min-height:185px!important;padding:23px!important;border:1px solid var(--line)!important;border-radius:17px!important;background:#fff!important;box-shadow:var(--shadow)!important;transition:transform .2s,box-shadow .2s!important;cursor:pointer!important}
+.card:hover{transform:translateY(-3px)!important;box-shadow:0 13px 28px rgba(62,48,150,.13)!important}
+.card-icon{width:48px!important;height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:14px!important;background:#f0edff!important;font-size:25px!important;margin-bottom:15px!important}
+.card h3{font-size:17px!important;color:var(--ink)!important;margin:0 0 8px!important}
+.card p{font-size:13px!important;line-height:1.6!important;color:var(--muted)!important;margin:0!important}
+/* Keep generated pages consistent with the theme */
+#content>section:not(.hero),#content .page-card,#content .lesson-card,#content .quiz-container,#content .report-card{border-radius:16px}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hero{padding:30px!important}
+  .ai-box{flex-basis:145px!important;width:145px!important;height:145px!important;font-size:68px!important}
+}
+@media(max-width:700px){
+  header{position:relative!important;width:100%!important;height:auto!important;min-height:100px!important;padding:18px 20px!important}
+  header h1{font-size:20px!important}
+  nav{position:sticky!important;top:0!important;width:100%!important;height:auto!important;bottom:auto!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:9px 12px!important;overflow-x:auto!important;white-space:nowrap!important;background:#302783!important}
+  nav button{width:auto!important;min-width:max-content!important;min-height:39px!important;padding:9px 12px!important;font-size:12px!important}
+  main#content{margin:0!important;padding:18px 14px 30px!important}
+  footer{margin:0!important}
+  .hero{min-height:unset!important;padding:24px 20px!important;gap:12px!important}
+  .hero h2{font-size:28px!important}
+  .hero p{font-size:14px!important}
+  .ai-box{flex:0 0 82px!important;width:82px!important;height:82px!important;border-radius:18px!important;font-size:43px!important}
+  .stats{gap:10px!important}
+  .stat{min-height:100px!important;padding:13px 10px!important;grid-template-columns:40px 1fr!important;column-gap:9px!important}
+  .stat-icon{width:39px!important;height:39px!important;font-size:20px!important}
+  .stat-number{font-size:23px!important}
+  .stat-name{font-size:11px!important}
+  .cards{grid-template-columns:1fr!important}
+  .progress-box{padding:18px!important}
+}
+@media(max-width:390px){.hero{display:block!important}.ai-box{display:none!important}.stat{grid-template-columns:1fr!important;text-align:center!important}.stat-icon{display:none!important}.stat-number,.stat-name{grid-column:1!important}}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>SMART AI ENGLISH</h1>
+    <p>Learn English smarter with AI 🚀</p>
+</header>
+
+
+<nav>
+
+    <button onclick="showPage('home')">
+        🏠 Home
+    </button>
+
+    <button onclick="showPage('lessons')">
+        📚 Lessons
+    </button>
+
+    <button onclick="showPage('flashcards')">
+        🃏 Flashcards
+    </button>
+
+    <button onclick="showPage('quiz')">
+        🧠 Quiz
+    </button>
+
+    <button onclick="showPage('ranking')">
+        🏆 Ranking
+    </button>
+<button onclick="showPage('report')">
+    📊 Learning Report
+</button>
+
+<button onclick="showPage('login')">
+    🔑 Login
+</button>
+
+<button onclick="showPage('signup')">
+    ✨ Sign up
+</button>
+</nav>
+
+
+<main id="content">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h2>
+                Welcome back! 👋
+            </h2>
+
+            <p>
+                Improve your English skills every day
+                with SMART AI ENGLISH.
+            </p>
+<div id="userInfo">
+    <p>You're not logged in.</p>
+    <button onclick="showPage('login')">Login</button>
+</div>
+
+            <button class="start-btn"
+                    onclick="showPage('lessons')">
+                Start Learning →
+            </button>
+
+        </div>
+
+
+        <div class="ai-box">
+            🤖
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🔥
+            </div>
+<div class="stat-number" id="streakDisplay">
+    0
+</div>            <div class="stat-name">
+                Day Streak
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                ⭐
+            </div>
+
+           <div class="stat-number" id="xpDisplay">
+    0
+</div>
+
+            <div class="stat-name">
+                XP
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div class="stat-number" id="lessonsDisplay">
+    0
+</div>
+
+            <div class="stat-name">
+                Lessons
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+           <div class="stat-number" id="rankingDisplay">
+    -
+</div>
+
+            <div class="stat-name">
+                Ranking
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+<section class="progress-box">
+
+    <h3>
+        📈 Your Learning Progress
+    </h3>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="homeProgressFill"
+             style="width: 0%;"></div>
+    </div>
+
+    <div class="progress-text" id="homeProgressText">
+        0% completed — Keep going! 💪
+    </div>
+
+</section>
+
+<!-- LEARNING OPTIONS -->
+    <h2 class="section-title">
+        🚀 Quick Learning
+    </h2>
+
+
+    <div class="cards">
+
+
+        <div class="card"
+             onclick="showPage('lessons')">
+
+            <div class="card-icon">
+                📚
+            </div>
+
+            <h3>
+                Lessons
+            </h3>
+
+            <p>
+                Learn Grade 11 vocabulary,
+                grammar and communication skills.
+            </p>
+
+        </div>
+
+
+        <div class="card"
+             onclick="showPage('flashcards')">
+
+            <div class="card-icon">
+                🃏
+            </div>
+
+            <h3>
+                Flashcards
+            </h3>
+
+            <p>
+                Memorize important vocabulary
+                through interactive flashcards.
+            </p>
+
+        </div>
+
+
+        <div class="card"
+             onclick="showPage('quiz')">
+
+            <div class="card-icon">
+                🧠
+            </div>
+
+            <h3>
+                Quiz
+            </h3>
+
+            <p>
+                Test yourself and earn XP
+                through English quizzes.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<footer>
+    © 2026 SMART AI ENGLISH
+</footer>
+
+
+<script>
+
+
+const flashcardData = {
+    1: [
+        {word:"Healthy", type:"adjective", meaning:"Khỏe mạnh", example:"Eating well keeps us healthy."},
+        {word:"Lifestyle", type:"noun", meaning:"Lối sống", example:"A healthy lifestyle is important."},
+        {word:"Balanced diet", type:"noun", meaning:"Chế độ ăn cân bằng", example:"We should have a balanced diet."},
+        {word:"Nutrition", type:"noun", meaning:"Dinh dưỡng", example:"Good nutrition helps us grow."},
+        {word:"Exercise", type:"noun/verb", meaning:"Tập thể dục", example:"I exercise every morning."},
+        {word:"Regularly", type:"adverb", meaning:"Thường xuyên", example:"She exercises regularly."},
+        {word:"Mental health", type:"noun", meaning:"Sức khỏe tinh thần", example:"Sleep is good for mental health."},
+        {word:"Physical health", type:"noun", meaning:"Sức khỏe thể chất", example:"Sports improve physical health."},
+        {word:"Stress", type:"noun", meaning:"Căng thẳng", example:"Too much stress is unhealthy."},
+        {word:"Disease", type:"noun", meaning:"Bệnh tật", example:"Exercise can prevent disease."},
+        {word:"Vitamins", type:"noun", meaning:"Vitamin", example:"Fruit contains many vitamins."},
+        {word:"Sleep", type:"noun/verb", meaning:"Giấc ngủ / ngủ", example:"Teenagers need enough sleep."},
+        {word:"Habit", type:"noun", meaning:"Thói quen", example:"Reading is a good habit."},
+        {word:"Avoid", type:"verb", meaning:"Tránh", example:"Avoid eating too much sugar."},
+        {word:"Improve", type:"verb", meaning:"Cải thiện", example:"Walking can improve your health."}
+    ],
+
+    2: [
+        {word:"Generation", type:"noun", meaning:"Thế hệ", example:"Each generation has different ideas."},
+        {word:"Gap", type:"noun", meaning:"Khoảng cách", example:"There is a generation gap."},
+        {word:"Conflict", type:"noun", meaning:"Sự xung đột", example:"They sometimes have conflicts."},
+        {word:"Argument", type:"noun", meaning:"Cuộc tranh cãi", example:"They had an argument yesterday."},
+        {word:"Opinion", type:"noun", meaning:"Ý kiến", example:"Everyone has their own opinion."},
+        {word:"Respect", type:"verb/noun", meaning:"Tôn trọng", example:"We should respect our parents."},
+        {word:"Permission", type:"noun", meaning:"Sự cho phép", example:"Ask for permission first."},
+        {word:"Independence", type:"noun", meaning:"Sự độc lập", example:"Teenagers want more independence."},
+        {word:"Strict", type:"adjective", meaning:"Nghiêm khắc", example:"My parents are sometimes strict."},
+        {word:"Curfew", type:"noun", meaning:"Giờ giới nghiêm", example:"I have a 9 p.m. curfew."},
+        {word:"Behavior", type:"noun", meaning:"Hành vi", example:"Good behavior is important."},
+        {word:"Traditional", type:"adjective", meaning:"Truyền thống", example:"They follow traditional values."},
+        {word:"Discuss", type:"verb", meaning:"Thảo luận", example:"Let's discuss this problem."},
+        {word:"Understand", type:"verb", meaning:"Hiểu", example:"Parents should understand teenagers."},
+        {word:"Relationship", type:"noun", meaning:"Mối quan hệ", example:"Communication builds relationships."}
+    ],
+
+    3: [
+        {word:"Smart city", type:"noun", meaning:"Thành phố thông minh", example:"A smart city uses modern technology."},
+        {word:"Modern", type:"adjective", meaning:"Hiện đại", example:"This is a modern city."},
+        {word:"Technology", type:"noun", meaning:"Công nghệ", example:"Technology makes life easier."},
+        {word:"Infrastructure", type:"noun", meaning:"Cơ sở hạ tầng", example:"The city needs better infrastructure."},
+        {word:"Convenient", type:"adjective", meaning:"Tiện lợi", example:"Public transport is convenient."},
+        {word:"Public transport", type:"noun", meaning:"Giao thông công cộng", example:"Public transport reduces traffic."},
+        {word:"Traffic jam", type:"noun", meaning:"Tắc nghẽn giao thông", example:"Traffic jams are common here."},
+        {word:"Environment", type:"noun", meaning:"Môi trường", example:"We should protect the environment."},
+        {word:"Renewable", type:"adjective", meaning:"Có thể tái tạo", example:"Solar power is renewable."},
+        {word:"Efficient", type:"adjective", meaning:"Hiệu quả", example:"Smart systems are efficient."},
+        {word:"High-rise building", type:"noun", meaning:"Tòa nhà cao tầng", example:"High-rise buildings are common."},
+        {word:"Digital", type:"adjective", meaning:"Thuộc kỹ thuật số", example:"We use digital services every day."},
+        {word:"Quality of life", type:"noun", meaning:"Chất lượng cuộc sống", example:"Clean air improves quality of life."},
+        {word:"Urban", type:"adjective", meaning:"Thuộc đô thị", example:"Urban areas are often crowded."},
+        {word:"Population", type:"noun", meaning:"Dân số", example:"The population is growing."}
+    ],
+
+    4: [
+        {word:"Association", type:"noun", meaning:"Hiệp hội", example:"ASEAN is a regional association."},
+        {word:"Member state", type:"noun", meaning:"Quốc gia thành viên", example:"Viet Nam is an ASEAN member state."},
+        {word:"Cooperation", type:"noun", meaning:"Sự hợp tác", example:"Cooperation brings many benefits."},
+        {word:"Regional", type:"adjective", meaning:"Thuộc khu vực", example:"ASEAN is a regional organization."},
+        {word:"Culture", type:"noun", meaning:"Văn hóa", example:"Each country has its own culture."},
+        {word:"Cultural exchange", type:"noun", meaning:"Giao lưu văn hóa", example:"Cultural exchange connects people."},
+        {word:"Diversity", type:"noun", meaning:"Sự đa dạng", example:"ASEAN has cultural diversity."},
+        {word:"Tradition", type:"noun", meaning:"Truyền thống", example:"We should preserve our traditions."},
+        {word:"Economy", type:"noun", meaning:"Nền kinh tế", example:"Tourism supports the economy."},
+        {word:"Development", type:"noun", meaning:"Sự phát triển", example:"Education supports development."},
+        {word:"Community", type:"noun", meaning:"Cộng đồng", example:"We help our community."},
+        {word:"Heritage", type:"noun", meaning:"Di sản", example:"We should protect our heritage."},
+        {word:"Festival", type:"noun", meaning:"Lễ hội", example:"The festival attracts visitors."},
+        {word:"Tourism", type:"noun", meaning:"Du lịch", example:"Tourism creates jobs."},
+        {word:"International", type:"adjective", meaning:"Quốc tế", example:"English is an international language."}
+    ],
+
+    5: [
+        {word:"Global warming", type:"noun", meaning:"Sự nóng lên toàn cầu", example:"Global warming affects our planet."},
+        {word:"Climate change", type:"noun", meaning:"Biến đổi khí hậu", example:"Climate change affects many countries."},
+        {word:"Greenhouse effect", type:"noun", meaning:"Hiệu ứng nhà kính", example:"The greenhouse effect warms Earth."},
+        {word:"Carbon dioxide", type:"noun", meaning:"Khí CO₂", example:"Cars release carbon dioxide."},
+        {word:"Fossil fuel", type:"noun", meaning:"Nhiên liệu hóa thạch", example:"Coal is a fossil fuel."},
+        {word:"Deforestation", type:"noun", meaning:"Nạn phá rừng", example:"Deforestation harms the environment."},
+        {word:"Emission", type:"noun", meaning:"Sự phát thải", example:"Car emissions cause pollution."},
+        {word:"Renewable energy", type:"noun", meaning:"Năng lượng tái tạo", example:"Solar power is renewable energy."},
+        {word:"Pollution", type:"noun", meaning:"Ô nhiễm", example:"Air pollution is dangerous."},
+        {word:"Environment", type:"noun", meaning:"Môi trường", example:"We must protect the environment."},
+        {word:"Temperature", type:"noun", meaning:"Nhiệt độ", example:"The temperature is rising."},
+        {word:"Sea level", type:"noun", meaning:"Mực nước biển", example:"Sea levels are rising."},
+        {word:"Reduce", type:"verb", meaning:"Giảm", example:"We should reduce plastic waste."},
+        {word:"Protect", type:"verb", meaning:"Bảo vệ", example:"We need to protect nature."},
+        {word:"Recycling", type:"noun", meaning:"Việc tái chế", example:"Recycling helps reduce waste."}
+    ]
+};
+
+let currentFlashcards = [];
+let currentFlashcardIndex = 0;
+let knownFlashcards = [];
+
+
+function openQuiz(type) {
+
+    const title = type === "vocabulary"
+        ? "📚 Vocabulary Test"
+        : "✏️ Grammar Test";
+
+    document.getElementById("quizArea").innerHTML = `
+
+        <div class="card">
+            <h2>${title}</h2>
+            <p>Choose a unit to start your test.</p>
+
+            <div class="unit-grid">
+                <button class="start-btn" onclick="startQuiz('${type}', 1)">Unit 1</button>
+                <button class="start-btn" onclick="startQuiz('${type}', 2)">Unit 2</button>
+                <button class="start-btn" onclick="startQuiz('${type}', 3)">Unit 3</button>
+                <button class="start-btn" onclick="startQuiz('${type}', 4)">Unit 4</button>
+                <button class="start-btn" onclick="startQuiz('${type}', 5)">Unit 5</button>
+            </div>
+        </div>
+
+    `;
+}
+
+
+let quizQuestions = [];
+
+function shuffleArray(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+
+const grammarQuizData = {
+    1: [
+        {question:"I _____ my homework yesterday.",options:["finish","finished","have finished","finishes"],answer:"finished",explanation:"Yesterday là dấu hiệu của quá khứ đơn."},
+        {question:"She _____ in this school since 2022.",options:["studied","studies","has studied","study"],answer:"has studied",explanation:"Since 2022 dùng hiện tại hoàn thành."},
+        {question:"We _____ to Da Lat last summer.",options:["have gone","go","went","gone"],answer:"went",explanation:"Last summer là thời điểm quá khứ đã kết thúc."},
+        {question:"I _____ never _____ sushi before.",options:["have / eaten","did / eat","has / ate","do / eat"],answer:"have / eaten",explanation:"Never before thường đi với hiện tại hoàn thành."},
+        {question:"They _____ this house ten years ago.",options:["buy","have bought","bought","buys"],answer:"bought",explanation:"Ten years ago dùng quá khứ đơn."},
+        {question:"My brother _____ just _____ home.",options:["did / arrive","has / arrived","have / arrive","was / arriving"],answer:"has / arrived",explanation:"Just thường dùng với hiện tại hoàn thành."},
+        {question:"_____ you ever _____ a marathon?",options:["Did / run","Have / run","Has / ran","Do / ran"],answer:"Have / run",explanation:"Ever dùng để hỏi về trải nghiệm."},
+        {question:"She _____ her leg when she was young.",options:["has broken","breaks","broke","have broken"],answer:"broke",explanation:"When she was young chỉ thời điểm quá khứ."},
+        {question:"We _____ each other for five years.",options:["know","knew","have known","are knowing"],answer:"have known",explanation:"For five years diễn tả khoảng thời gian kéo dài đến hiện tại."},
+        {question:"He _____ his breakfast an hour ago.",options:["has eaten","eat","eats","ate"],answer:"ate",explanation:"An hour ago dùng quá khứ đơn."}
+    ],
+
+    2: [
+        {question:"Students _____ wear uniforms at this school. It is a rule.",options:["should","have to","don't have to","shouldn't"],answer:"have to",explanation:"Have to diễn tả sự bắt buộc theo quy định."},
+        {question:"You _____ eat more vegetables to stay healthy.",options:["should","mustn't","don't have to","can't"],answer:"should",explanation:"Should dùng để đưa ra lời khuyên."},
+        {question:"You _____ use your phone during the exam. It is forbidden.",options:["should","have to","mustn't","don't have to"],answer:"mustn't",explanation:"Mustn't diễn tả sự cấm đoán."},
+        {question:"My sister _____ get up early yesterday.",options:["has to","have to","had to","should"],answer:"had to",explanation:"Had to là dạng quá khứ của have to."},
+        {question:"You _____ finish everything today. There is no deadline.",options:["mustn't","don't have to","shouldn't","can't"],answer:"don't have to",explanation:"Don't have to nghĩa là không bắt buộc."},
+        {question:"People _____ respect different generations.",options:["should","mustn't","don't have to","shouldn't"],answer:"should",explanation:"Should diễn tả lời khuyên."},
+        {question:"You _____ be late for the important meeting.",options:["should","shouldn't","have to","don't have to"],answer:"shouldn't",explanation:"Shouldn't dùng để khuyên không nên làm gì."},
+        {question:"Does he _____ wear a helmet when riding a motorbike?",options:["has to","have to","must to","should to"],answer:"have to",explanation:"Sau does dùng have to."},
+        {question:"We _____ protect the environment. It is our responsibility.",options:["must","mustn't","don't have to","shouldn't"],answer:"must",explanation:"Must diễn tả sự cần thiết hoặc trách nhiệm mạnh."},
+        {question:"You _____ bring food. We have prepared everything.",options:["must","have to","don't have to","mustn't"],answer:"don't have to",explanation:"Không cần mang thức ăn vì mọi thứ đã được chuẩn bị."}
+    ],
+
+    3: [
+        {question:"I _____ what you mean.",options:["am understanding","understand","understands","understood"],answer:"understand",explanation:"Understand là động từ chỉ trạng thái, thường không dùng ở tiếp diễn."},
+        {question:"The soup _____ delicious.",options:["is tasting","taste","tastes","tasted"],answer:"tastes",explanation:"Taste là linking verb khi diễn tả mùi vị."},
+        {question:"She _____ a new apartment at the moment.",options:["is considering","considers","consider","considered"],answer:"is considering",explanation:"Consider mang nghĩa đang cân nhắc nên có thể dùng tiếp diễn."},
+        {question:"This flower _____ beautiful.",options:["is smelling","smell","smells","smelled"],answer:"smells",explanation:"Smell là linking verb khi mô tả mùi."},
+        {question:"They _____ a new smart city project now.",options:["plan","are planning","plans","planned"],answer:"are planning",explanation:"Plan là hành động đang diễn ra."},
+        {question:"I _____ this is a good idea.",options:["am thinking","think","thinks","thought"],answer:"think",explanation:"Think mang nghĩa có ý kiến thường không dùng tiếp diễn."},
+        {question:"The children _____ very excited today.",options:["look","looks","are looking","looked"],answer:"look",explanation:"Look là linking verb, nối chủ ngữ với tính từ."},
+        {question:"She _____ about her future right now.",options:["thinks","is thinking","think","has think"],answer:"is thinking",explanation:"Think mang nghĩa suy nghĩ, cân nhắc có thể dùng tiếp diễn."},
+        {question:"This fabric _____ soft.",options:["is feeling","feel","feels","felt"],answer:"feels",explanation:"Feel là linking verb khi mô tả cảm giác."},
+        {question:"He _____ the answer to this question.",options:["is knowing","know","knows","knowing"],answer:"knows",explanation:"Know là động từ chỉ trạng thái."}
+    ],
+
+    4: [
+        {question:"_____ ASEAN helps countries cooperate.",options:["Join","Joining","Joined","Joins"],answer:"Joining",explanation:"Gerund (V-ing) có thể làm chủ ngữ."},
+        {question:"She enjoys _____ about other cultures.",options:["learn","to learn","learning","learned"],answer:"learning",explanation:"Enjoy đi với V-ing."},
+        {question:"_____ English is useful for international communication.",options:["Learn","Learning","Learned","Learns"],answer:"Learning",explanation:"V-ing làm chủ ngữ trong câu."},
+        {question:"They suggested _____ a cultural festival.",options:["organise","to organise","organising","organised"],answer:"organising",explanation:"Suggest đi với V-ing."},
+        {question:"He is interested in _____ new languages.",options:["study","studying","to study","studied"],answer:"studying",explanation:"Sau giới từ in dùng V-ing."},
+        {question:"_____ traditional festivals is important.",options:["Preserve","Preserving","Preserved","Preserves"],answer:"Preserving",explanation:"V-ing làm chủ ngữ."},
+        {question:"I avoid _____ too much plastic.",options:["use","to use","using","used"],answer:"using",explanation:"Avoid đi với V-ing."},
+        {question:"She is good at _____ with people.",options:["communicate","communicating","to communicate","communicated"],answer:"communicating",explanation:"Sau giới từ at dùng V-ing."},
+        {question:"They finished _____ the project yesterday.",options:["complete","to complete","completing","completed"],answer:"completing",explanation:"Finish đi với V-ing."},
+        {question:"_____ with others can improve our understanding.",options:["Cooperate","Cooperating","Cooperated","Cooperates"],answer:"Cooperating",explanation:"V-ing làm chủ ngữ."}
+    ],
+
+    5: [
+        {question:"_____ the road, we saw a beautiful park.",options:["Walk","Walking","Walked","To walking"],answer:"Walking",explanation:"Walking là hiện tại phân từ, diễn tả hành động chủ động."},
+        {question:"_____ by the teacher, the students felt happy.",options:["Praise","Praising","Praised","To praise"],answer:"Praised",explanation:"Praised là quá khứ phân từ, diễn tả ý bị động."},
+        {question:"The girl _____ near the window is my sister.",options:["stand","standing","stood","stands"],answer:"standing",explanation:"Standing rút gọn mệnh đề quan hệ chủ động."},
+        {question:"The books _____ yesterday are on the table.",options:["buying","bought","buy","buys"],answer:"bought",explanation:"Bought là quá khứ phân từ, mang nghĩa bị động."},
+        {question:"_____ too much fossil fuel, we increase global warming.",options:["Burn","Burning","Burned","To burned"],answer:"Burning",explanation:"Burning diễn tả hành động chủ động."},
+        {question:"The trees _____ in the storm were removed.",options:["damaging","damaged","damage","damages"],answer:"damaged",explanation:"Damaged là quá khứ phân từ, diễn tả cây bị hư hại."},
+        {question:"_____ the environment, we can protect our future.",options:["Protect","Protecting","Protected","Protects"],answer:"Protecting",explanation:"Protecting là hiện tại phân từ."},
+        {question:"The waste _____ into the river harms aquatic life.",options:["dumping","dumped","dump","dumps"],answer:"dumped",explanation:"Dumped diễn tả rác bị đổ xuống sông."},
+        {question:"_____ the news, people started to take action.",options:["Hearing","Heard","Hear","To heard"],answer:"Hearing",explanation:"Hearing diễn tả người nghe tin."},
+        {question:"The energy _____ from the sun is renewable.",options:["producing","produce","produced","produces"],answer:"produced",explanation:"Produced là quá khứ phân từ, diễn tả năng lượng được tạo ra."}
+    ]
+};
+
+
+let currentQuizType = "";
+let currentQuizUnit = 1;
+function startQuiz(type, unit) {
+currentQuizType = type;
+currentQuizUnit = unit;
+    if (type === "grammar") {
+        quizQuestions = grammarQuizData[unit];
+    } else {
+
+        const words = flashcardData[unit];
+
+        quizQuestions = shuffleArray(words).slice(0, 10).map(item => {
+
+            const wrongAnswers = shuffleArray(
+                words
+                    .filter(w => w.meaning !== item.meaning)
+                    .map(w => w.meaning)
+            ).slice(0, 3);
+
+            return {
+                question: `What does "${item.word}" mean?`,
+                options: shuffleArray([
+                    item.meaning,
+                    ...wrongAnswers
+                ]),
+                answer: item.meaning
+            };
+        });
+    }
+
+    const title = type === "grammar"
+        ? "✏️ Grammar Test"
+        : "📚 Vocabulary Test";
+
+    let html = `
+        <div class="card">
+            <h2>${title} - Unit ${unit}</h2>
+            <p>Choose the correct answer for each question.</p>
+
+            <form id="quizForm">
+    `;
+
+    quizQuestions.forEach((q, index) => {
+
+        html += `
+            <div class="quiz-question">
+                <h3>${index + 1}. ${q.question}</h3>
+        `;
+
+        q.options.forEach(option => {
+            html += `
+                <label>
+                    <input type="radio" name="q${index}"
+                        value="${option}">
+                    ${option}
+                </label><br>
+            `;
+        });
+
+        html += `</div><br>`;
+    });
+
+    html += `
+                <button type="button" class="start-btn"
+                    onclick="submitQuiz()">
+                    Submit Test
+                </button>
+            </form>
+
+            <div id="quizResult"></div>
+        </div>
+    `;
+
+    document.getElementById("quizArea").innerHTML = html;
+}
+
+
+
+async function submitQuiz() {
+
+    if (window.quizSubmitting) return;
+    window.quizSubmitting = true;
+
+    try {
+        let score = 0;
+        let result = "";
+
+        quizQuestions.forEach((q, index) => {
+
+            const selected = document.querySelector(
+                `input[name="q${index}"]:checked`
+            );
+
+            if (selected && selected.value === q.answer) {
+                score++;
+
+                result += `
+                    <div class="quiz-question">
+                        <p>✅ <b>Question ${index + 1}: Correct!</b></p>
+                    </div>
+                `;
+
+            } else {
+
+                result += `
+                    <div class="quiz-question">
+                        <p>❌ <b>Question ${index + 1}: Incorrect!</b></p>
+                        <p>Your answer: ${selected ? selected.value : "Not answered"}</p>
+                        <p>Correct answer: <b>${q.answer}</b></p>
+                    </div>
+                `;
+            }
+
+            if (q.explanation) {
+                result += `<p>💡 Explanation: ${q.explanation}</p>`;
+            }
+        });
+
+        const xpEarned = score * 10;
+        let xpMessage = "";
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) {
+            xpMessage = "Could not check your account.";
+        } else if (!user) {
+            xpMessage = "🔑 Log in to save your XP.";
+        } else if (score === 0) {
+            xpMessage = "No XP earned. Try again!";
+        } else {
+
+            const { data: awarded, error } =
+                await supabaseClient.rpc("award_quiz_xp", {
+                    p_quiz_key: `${currentQuizType}-${currentQuizUnit}`,
+                    p_xp: xpEarned
+                });
+
+            if (error) {
+                xpMessage = "XP could not be saved: " + error.message;
+            } else if (awarded) {
+                xpMessage = `⭐ You earned ${xpEarned} XP!`;
+                await loadUserXP();
+            } else {
+                xpMessage = "You have already earned XP for this quiz.";
+            }
+        }
+
+
+        let streakMessage = "";
+
+        if (user) {
+            const { data: streakData, error: streakError } =
+                await supabaseClient.rpc("record_study_activity");
+
+            if (streakError) {
+                console.log("Streak error:", streakError.message);
+                streakMessage = "Could not update Streak.";
+            } else {
+                streakMessage = `
+                    🔥 Streak: ${streakData.streak} days
+                    | 🧊 Freeze: ${streakData.freeze_count}
+                `;
+
+                if (streakData.earned > 0) {
+                    streakMessage += ` | 🎁 Earned ${streakData.earned} Freeze!`;
+                }
+
+                if (streakData.used_freeze) {
+                    streakMessage += " | 🧊 Freeze automatically used!";
+                }
+            }
+        }
+        
+document.getElementById("quizResult").innerHTML = `
+            <div class="card">
+                <h2>🏆 Your Result</h2>
+                <h1>${score}/10</h1>
+                <p>You got ${score} correct answers out of 10.</p>
+                <h3>${xpMessage}</h3>
+<h3>${streakMessage}</h3>
+                <hr>
+                <h3>Answer Review</h3>
+                ${result}
+
+                <button class="start-btn"
+                    onclick="startQuiz(currentQuizType, currentQuizUnit)">
+                    Try Again
+                </button>
+            </div>
+        `;
+
+    } catch (error) {
+        console.log("Quiz error:", error);
+        alert("Something went wrong. Please try again.");
+    } finally {
+        window.quizSubmitting = false;
+    }
+}
+
+function openFlashcards(unit) {
+    currentFlashcards = flashcardData[unit];
+    currentFlashcardIndex = 0;
+    knownFlashcards = [];
+
+    const content = document.getElementById("content");
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>🃏 Unit ${unit} Flashcards</h2>
+                <p>Learn and remember new vocabulary!</p>
+            </div>
+            <div class="ai-box">📚</div>
+        </section>
+
+        <div class="card" style="text-align:center">
+            <p id="flashcardProgress">Card 1 / ${currentFlashcards.length}</p>
+
+           
+<div id="flashcard" onclick="flipFlashcard()">
+    <div id="flashcardInner">
+        <div class="flashcard-face flashcard-front">
+            <h2 id="flashcardWord">${currentFlashcards[0].word}</h2>
+            <p id="flashcardHint">✨ Tap to reveal meaning</p>
+        </div>
+
+        <div class="flashcard-face flashcard-back">
+    <h2 id="flashcardMeaning"></h2>
+    <p id="flashcardType"></p>
+    <p id="flashcardExample"></p>
+    <button class="start-btn" onclick="event.stopPropagation(); speakFlashcard()">
+        🔊 Listen
+    </button>
+</div>
+    </div>
+</div>
+
+            <p id="flashcardCounter">⭐ Remembered: 0 / ${currentFlashcards.length}</p>
+
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+                <button class="start-btn" onclick="previousFlashcard()">← Previous</button>
+                <button class="start-btn" onclick="markFlashcard(false)">✕ Not yet</button>
+                <button class="start-btn" onclick="markFlashcard(true)">✓ I know it</button>
+                <button class="start-btn" onclick="nextFlashcard()">Next →</button>
+            </div>
+
+            <button class="start-btn" onclick="showPage('flashcards')" style="margin-top:15px">
+                ← Back to Units
+            </button>
+        </div>
+    `;
+
+    updateFlashcard();
+}
+
+
+function updateFlashcard() {
+    const card = currentFlashcards[currentFlashcardIndex];
+
+    const flashcard = document.getElementById("flashcard");
+
+    flashcard.classList.remove("flipped");
+
+    document.getElementById("flashcardProgress").textContent =
+        "Card " + (currentFlashcardIndex + 1) + " / " + currentFlashcards.length;
+
+    document.getElementById("flashcardWord").textContent = card.word;
+
+    document.getElementById("flashcardHint").textContent =
+        "✨ Tap to reveal meaning";
+
+    document.getElementById("flashcardCounter").textContent =
+        "⭐ Remembered: " + knownFlashcards.length + " / " + currentFlashcards.length;
+
+    flashcard.dataset.flipped = "false";
+}
+
+
+function flipFlashcard() {
+    const card = currentFlashcards[currentFlashcardIndex];
+
+    const inner = document.getElementById("flashcardInner");
+
+    document.getElementById("flashcardMeaning").textContent =
+    card.meaning;
+
+document.getElementById("flashcardType").textContent =
+    "Part of speech: " + card.type;
+
+    document.getElementById("flashcardExample").textContent =
+        "Example: " + card.example;
+
+    inner.classList.toggle("flipped");
+}
+function speakFlashcard() {
+    const card = currentFlashcards[currentFlashcardIndex];
+
+    const speech = new SpeechSynthesisUtterance(card.word);
+    speech.lang = "en-US";
+    speech.rate = 0.85;
+
+    window.speechSynthesis.speak(speech);
+}
+function markFlashcard(known) {
+    const word = currentFlashcards[currentFlashcardIndex].word;
+
+    knownFlashcards = knownFlashcards.filter(item => item !== word);
+
+    if (known) {
+        knownFlashcards.push(word);
+    }
+
+    document.getElementById("flashcardCounter").textContent =
+        "⭐ Remembered: " + knownFlashcards.length + " / " + currentFlashcards.length;
+
+    nextFlashcard();
+}
+
+
+async function nextFlashcard() {
+
+    // Kiểm tra xem đã đến thẻ cuối chưa
+    if (currentFlashcardIndex === currentFlashcards.length - 1) {
+
+        const { data: { user } } =
+            await supabaseClient.auth.getUser();
+
+        if (user) {
+            const { data, error } =
+                await supabaseClient.rpc("record_study_activity");
+
+            if (error) {
+                console.log("Flashcard Streak error:", error.message);
+            } else {
+                alert(
+                    "🎉 Flashcards completed!\n" +
+                    "🔥 Streak: " + data.streak + " days\n" +
+                    "🧊 Freeze: " + data.freeze_count
+                );
+            }
+        } else {
+            alert("🎉 Flashcards completed! Log in to save your Streak.");
+        }
+
+        currentFlashcardIndex = 0;
+
+    } else {
+        currentFlashcardIndex++;
+    }
+
+    updateFlashcard();
+}
+
+function previousFlashcard() {
+    currentFlashcardIndex =
+        (currentFlashcardIndex - 1 + currentFlashcards.length) %
+        currentFlashcards.length;
+
+    updateFlashcard();
+}
+function openUnit(number, section = "overview") {
+    const units = [
+        "A Long and Healthy Life",
+        "The Generation Gap",
+        "Cities of the Future",
+        "ASEAN and Viet Nam",
+        "Global Warming",
+        "Preserving Our Heritage",
+        "Education Options for School-leavers",
+        "Becoming Independent",
+        "Social Issues",
+        "The Ecosystem"
+    ];
+
+    const title = units[number - 1];
+    let lessonContent = "";
+if (number === 4) {
+
+    if (section === "overview") {
+        lessonContent = `
+            <h2 class="section-title">🌏 Unit 4 – ASEAN and Viet Nam</h2>
+
+            <div class="card">
+                <h3>🤝 Welcome to ASEAN and Viet Nam!</h3>
+                <p>ASEAN is an organisation that brings Southeast Asian countries together. It promotes cooperation, peace and development in the region.</p>
+                <p>Viet Nam became an ASEAN member in 1995. Since then, it has actively participated in many activities and worked with other member countries.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Learning Objectives</h3>
+                <ul>
+                    <li>Learn vocabulary about ASEAN and Viet Nam.</li>
+                    <li>Practise pronunciation and elision of vowels.</li>
+                    <li>Study gerunds and their uses.</li>
+                    <li>Read about ASEAN and Viet Nam's cooperation.</li>
+                </ul>
+            </div>
+        `;
+
+    } else if (section === "vocabulary") {
+
+        const words = [
+            ["Association", "n", "/əˌsəʊsiˈeɪʃn/", "hiệp hội, tổ chức", "ASEAN is a regional association."],
+            ["Member state", "n", "/ˈmembə steɪt/", "quốc gia thành viên", "Viet Nam is an ASEAN member state."],
+            ["Cooperation", "n", "/kəʊˌɒpəˈreɪʃn/", "sự hợp tác", "ASEAN promotes regional cooperation."],
+            ["Regional", "adj", "/ˈriːdʒənl/", "thuộc khu vực", "ASEAN is a regional organisation."],
+            ["Integration", "n", "/ˌɪntɪˈɡreɪʃn/", "sự hội nhập", "Regional integration is important."],
+            ["Community", "n", "/kəˈmjuːnəti/", "cộng đồng", "ASEAN aims to build a strong community."],
+            ["Diversity", "n", "/daɪˈvɜːsəti/", "sự đa dạng", "ASEAN is rich in cultural diversity."],
+            ["Cultural exchange", "n", "/ˈkʌltʃərəl ɪksˌtʃeɪndʒ/", "giao lưu văn hóa", "Cultural exchange helps people understand each other."],
+            ["Economic growth", "n", "/ˌiːkəˈnɒmɪk ɡrəʊθ/", "tăng trưởng kinh tế", "Cooperation can support economic growth."],
+            ["Maintain", "v", "/meɪnˈteɪn/", "duy trì", "Member states work to maintain peace."]
+        ];
+
+        lessonContent = `
+            <h2 class="section-title">📚 Vocabulary – ASEAN and Viet Nam</h2>
+            <div class="cards">
+                ${words.map((word, i) => `
+                    <div class="card">
+                        <h3>${i + 1}. ${word[0]}</h3>
+                        <p><b>Word class:</b> ${word[1]}</p>
+                        <p>🔊 ${word[2]}</p>
+                        <button class="start-btn" onclick="speakWord('${word[0]}')">Listen 🔊</button>
+                        <p><b>Meaning:</b> ${word[3]}</p>
+                        <p><i>${word[4]}</i></p>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+
+    } else if (section === "pronunciation") {
+
+        const words = [
+            ["Library", "/ˈlaɪbrəri/", "/ˈlaɪbri/"],
+            ["Family", "/ˈfæməli/", "/ˈfæmli/"],
+            ["Different", "/ˈdɪfərənt/", "/ˈdɪfrənt/"],
+            ["History", "/ˈhɪstəri/", "/ˈhɪstri/"],
+            ["Dictionary", "/ˈdɪkʃənəri/", "/ˈdɪkʃnəri/"]
+        ];
+
+        lessonContent = `
+            <h2 class="section-title">🔊 Pronunciation – Elision of vowels</h2>
+
+            <div class="card">
+                <h3>📖 What is vowel elision?</h3>
+                <p>Elision of vowels is the omission of an unstressed vowel in natural speech.</p>
+                <p>Trong giao tiếp tự nhiên, một nguyên âm không mang trọng âm có thể được lược bỏ để lời nói trôi chảy hơn.</p>
+            </div>
+
+            <h3 class="section-title">🎧 Listen and practise</h3>
+            <div class="cards">
+                ${words.map((word, i) => `
+                    <div class="card">
+                        <h3>${i + 1}. ${word[0]}</h3>
+                        <p><b>Careful pronunciation:</b> ${word[1]}</p>
+                        <p><b>With elision:</b> ${word[2]}</p>
+                        <button class="start-btn" onclick="speakWord('${word[0]}')">Listen 🔊</button>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div class="card">
+                <h3>🗣️ Practise these sentences</h3>
+                <ol>
+                    <li>Let's find the correct answer!</li>
+                    <li>We also provide mobile library services in rural areas.</li>
+                    <li>My family will move to a different country.</li>
+                    <li>Please bring your dictionary to the history class.</li>
+                </ol>
+                <p>Listen and repeat. Pay attention to the omitted vowels.</p>
+            </div>
+        `;
+
+    } else if (section === "grammar") {
+
+        lessonContent = `
+            <h2 class="section-title">📝 Grammar – Gerunds</h2>
+
+            <div class="card">
+                <h3>📖 1. What is a gerund?</h3>
+                <p>A gerund is a verb ending in -ing that functions as a noun.</p>
+                <p>Danh động từ là động từ thêm -ing và được sử dụng như một danh từ.</p>
+                <p><b>Example:</b> Learning English is important.</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 2. Gerunds as subjects</h3>
+                <p>A gerund can be the subject of a sentence.</p>
+                <p><b>Example:</b> Travelling helps us understand different cultures.</p>
+                <p><b>Example:</b> Protecting the environment is everyone's responsibility.</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 3. Gerunds after certain verbs</h3>
+                <p>Some verbs are followed by gerunds, such as:</p>
+                <p>enjoy, avoid, finish, suggest, practise, consider.</p>
+                <p><b>Example:</b> I enjoy learning about ASEAN.</p>
+                <p><b>Example:</b> We should avoid wasting resources.</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 4. Gerunds after prepositions</h3>
+                <p>Use a gerund after a preposition.</p>
+                <p><b>Example:</b> Viet Nam is interested in promoting regional cooperation.</p>
+                <p><b>Example:</b> We can help by sharing our culture.</p>
+            </div>
+       
+            <div class="card">
+                <h3>✏️ 5. Practice – Choose the correct answer</h3>
+
+                <p><b>1.</b> ________ with people from different countries helps us understand other cultures.</p>
+                <label><input type="radio" name="u4g1" value="A"> A. Communicate</label><br>
+                <label><input type="radio" name="u4g1" value="B"> B. Communicating</label><br>
+                <label><input type="radio" name="u4g1" value="C"> C. Communicated</label><br>
+                <label><input type="radio" name="u4g1" value="D"> D. To communicate</label>
+
+                <p><b>2.</b> I enjoy ________ about ASEAN countries.</p>
+                <label><input type="radio" name="u4g2" value="A"> A. learn</label><br>
+                <label><input type="radio" name="u4g2" value="B"> B. learning</label><br>
+                <label><input type="radio" name="u4g2" value="C"> C. learned</label><br>
+                <label><input type="radio" name="u4g2" value="D"> D. to learn</label>
+
+                <p><b>3.</b> We should avoid ________ natural resources.</p>
+                <label><input type="radio" name="u4g3" value="A"> A. waste</label><br>
+                <label><input type="radio" name="u4g3" value="B"> B. wasting</label><br>
+                <label><input type="radio" name="u4g3" value="C"> C. wasted</label><br>
+                <label><input type="radio" name="u4g3" value="D"> D. to waste</label>
+
+                <p><b>4.</b> Viet Nam is interested in ________ regional cooperation.</p>
+                <label><input type="radio" name="u4g4" value="A"> A. promote</label><br>
+                <label><input type="radio" name="u4g4" value="B"> B. promoting</label><br>
+                <label><input type="radio" name="u4g4" value="C"> C. promoted</label><br>
+                <label><input type="radio" name="u4g4" value="D"> D. to promote</label>
+
+                <p><b>5.</b> ________ the environment is everyone's responsibility.</p>
+                <label><input type="radio" name="u4g5" value="A"> A. Protect</label><br>
+                <label><input type="radio" name="u4g5" value="B"> B. Protected</label><br>
+                <label><input type="radio" name="u4g5" value="C"> C. Protecting</label><br>
+                <label><input type="radio" name="u4g5" value="D"> D. To protecting</label>
+
+                <button class="start-btn" onclick="checkUnit4Grammar()">Check Answers</button>
+
+                <div id="u4-grammar-result"></div>
+            </div>  
+        `;  
+} else if (section === "reading") {
+
+        lessonContent = `
+            <h2 class="section-title">📖 Reading – ASEAN and Viet Nam</h2>
+
+            <div class="card">
+                <h3>🌏 Viet Nam in ASEAN</h3>
+                <p>ASEAN stands for the Association of Southeast Asian Nations. It was established in 1967 to promote peace, stability and cooperation in Southeast Asia.</p>
+
+                <p>Viet Nam joined ASEAN in 1995. Since becoming a member, Viet Nam has taken part in many regional activities and contributed to the development of the ASEAN Community.</p>
+
+                <p>ASEAN countries cooperate in different areas, including education, tourism, culture, trade and environmental protection. These activities help strengthen relationships among member states.</p>
+
+                <p>Although ASEAN countries have different languages, traditions and cultures, they share the goal of building a peaceful and prosperous region.</p>
+            </div>
+
+            <div class="card">
+    <h3>❓ Reading Comprehension</h3>
+
+    <p><b>1. What does ASEAN stand for?</b></p>
+    <label><input type="radio" name="u4r1" value="A"> A. Association of Southeast Asian Nations</label><br>
+    <label><input type="radio" name="u4r1" value="B"> B. Asian Society of Economic Nations</label><br>
+    <label><input type="radio" name="u4r1" value="C"> C. Association of Southern European Nations</label>
+
+    <p><b>2. When did Viet Nam join ASEAN?</b></p>
+    <label><input type="radio" name="u4r2" value="A"> A. 1967</label><br>
+    <label><input type="radio" name="u4r2" value="B"> B. 1995</label><br>
+    <label><input type="radio" name="u4r2" value="C"> C. 2000</label>
+
+    <p><b>3. Which areas do ASEAN countries cooperate in?</b></p>
+    <label><input type="radio" name="u4r3" value="A"> A. Education and tourism</label><br>
+    <label><input type="radio" name="u4r3" value="B"> B. Culture and trade</label><br>
+    <label><input type="radio" name="u4r3" value="C"> C. All of the above</label>
+
+    <p><b>4. What is the shared goal of ASEAN countries?</b></p>
+    <label><input type="radio" name="u4r4" value="A"> A. Building a peaceful and prosperous region</label><br>
+    <label><input type="radio" name="u4r4" value="B"> B. Using only one language</label><br>
+    <label><input type="radio" name="u4r4" value="C"> C. Ending cultural exchange</label>
+
+    <button class="start-btn" onclick="checkUnit4Reading()">Check Answers</button>
+
+    <div id="u4-reading-result"></div>
+</div>
+        `;
+
+    }
+
+} else if (number === 5) {
+
+    if (section === "overview") {
+        lessonContent = `
+            <h2 class="section-title">🌡️ Unit 5 – Global Warming</h2>
+
+            <div class="card">
+                <h3>🌍 Welcome to Global Warming!</h3>
+                <p>Global warming is the gradual increase in the Earth's average temperature. It is mainly caused by greenhouse gases released into the atmosphere.</p>
+                <p>It affects the climate, nature, animals and human life. Everyone can take action to help protect our planet.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Learning Objectives</h3>
+                <ul>
+                    <li>Learn vocabulary about global warming.</li>
+                    <li>Practise pronunciation.</li>
+                    <li>Study grammar related to the present perfect and present perfect continuous.</li>
+                    <li>Read about the causes and effects of global warming.</li>
+                </ul>
+            </div>
+        `;
+
+    }
+    else if (section === "vocabulary") {
+
+        const words = [
+            ["Global warming", "n", "sự nóng lên toàn cầu", "Global warming affects the Earth's climate."],
+            ["Greenhouse effect", "n", "hiệu ứng nhà kính", "The greenhouse effect traps heat in the atmosphere."],
+            ["Greenhouse gas", "n", "khí nhà kính", "Carbon dioxide is a greenhouse gas."],
+            ["Carbon dioxide", "n", "khí cacbon điôxít", "Cars release carbon dioxide."],
+            ["Fossil fuel", "n", "nhiên liệu hóa thạch", "Coal and oil are fossil fuels."],
+            ["Deforestation", "n", "nạn phá rừng", "Deforestation contributes to global warming."],
+            ["Emission", "n", "sự phát thải", "We need to reduce carbon emissions."],
+            ["Renewable energy", "n", "năng lượng tái tạo", "Solar power is a type of renewable energy."],
+            ["Climate change", "n", "biến đổi khí hậu", "Climate change affects people around the world."],
+            ["Sea level", "n", "mực nước biển", "Global warming causes sea levels to rise."]
+        ];
+
+        lessonContent = `
+            <h2 class="section-title">📚 Vocabulary – Global Warming</h2>
+            <div class="cards">
+                ${words.map((word, i) => `
+                    <div class="card">
+                        <h3>${i + 1}. ${word[0]}</h3>
+                        <p><b>Word class:</b> ${word[1]}</p>
+                        <button class="start-btn" onclick="speakWord('${word[0]}')">Listen 🔊</button>
+                        <p><b>Meaning:</b> ${word[2]}</p>
+                        <p><i>${word[3]}</i></p>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+    else if (section === "pronunciation") {
+
+        const words = [
+            ["Climate", "CLIMATE"],
+            ["Global", "GLOBAL"],
+            ["Atmosphere", "ATMOSPHERE"],
+            ["Pollution", "POLLUTION"],
+            ["Environment", "ENVIRONMENT"]
+        ];
+
+        lessonContent = `
+            <h2 class="section-title">🔊 Pronunciation – Global Warming</h2>
+
+            <div class="card">
+                <h3>📖 Word stress</h3>
+                <p>Word stress is the emphasis placed on one syllable in a word.</p>
+                <p>Trọng âm là âm tiết được nhấn mạnh khi phát âm một từ.</p>
+            </div>
+
+            <div class="cards">
+                ${words.map((word, i) => `
+                    <div class="card">
+                        <h3>${i + 1}. ${word[0]}</h3>
+                        <p><b>Stress pattern:</b> ${word[1]}</p>
+                        <button class="start-btn" onclick="speakWord('${word[0]}')">Listen 🔊</button>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div class="card">
+                <h3>🗣️ Practise these sentences</h3>
+                <ol>
+                    <li>Global warming affects the environment.</li>
+                    <li>Climate change is a serious problem.</li>
+                    <li>We should reduce carbon emissions.</li>
+                    <li>Renewable energy can protect our planet.</li>
+                </ol>
+                <p>Listen and repeat. Pay attention to the stressed syllables.</p>
+            </div>
+        `;
+    }
+    else if (section === "grammar") {
+
+        lessonContent = `
+            <h2 class="section-title">📝 Grammar – Present Perfect & Present Perfect Continuous</h2>
+
+            <div class="card">
+                <h3>📖 1. Present Perfect (Hiện tại hoàn thành)</h3>
+                <p><b>Form:</b> S + have/has + V3/ed</p>
+                <p><b>Usage:</b> Describes an action that happened in the past and has a connection with the present.</p>
+                <p><b>Example:</b> Scientists have discovered new ways to reduce pollution.</p>
+                <p><b>Example:</b> The Earth has become warmer.</p>
+            </div>
+
+            <div class="card">
+                <h3>📖 2. Present Perfect Continuous (Hiện tại hoàn thành tiếp diễn)</h3>
+                <p><b>Form:</b> S + have/has + been + V-ing</p>
+                <p><b>Usage:</b> Describes an action that started in the past and has continued until now, often emphasising its duration.</p>
+                <p><b>Example:</b> Scientists have been studying climate change for many years.</p>
+                <p><b>Example:</b> People have been using fossil fuels for a long time.</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 3. Compare the two tenses</h3>
+                <p><b>Present Perfect:</b> Focuses on the result or completion of an action.</p>
+                <p><b>Present Perfect Continuous:</b> Focuses on the duration or ongoing process of an action.</p>
+                <p><b>Example:</b> I have planted ten trees.</p>
+                <p><b>Example:</b> I have been planting trees for two hours.</p>
+            </div>
+
+            <div class="card">
+                <h3>✏️ 4. Practice – Choose the correct answer</h3>
+
+                <p><b>1.</b> Scientists ________ many studies on global warming.</p>
+                <label><input type="radio" name="u5g1" value="A"> A. have conducted</label><br>
+                <label><input type="radio" name="u5g1" value="B"> B. has conducted</label><br>
+                <label><input type="radio" name="u5g1" value="C"> C. conducting</label><br>
+                <label><input type="radio" name="u5g1" value="D"> D. conducts</label>
+
+                <p><b>2.</b> They ________ the environment for several years.</p>
+                <label><input type="radio" name="u5g2" value="A"> A. protect</label><br>
+                <label><input type="radio" name="u5g2" value="B"> B. have been protecting</label><br>
+                <label><input type="radio" name="u5g2" value="C"> C. protects</label><br>
+                <label><input type="radio" name="u5g2" value="D"> D. protected</label>
+
+                <p><b>3.</b> The Earth ________ warmer in recent decades.</p>
+                <label><input type="radio" name="u5g3" value="A"> A. become</label><br>
+                <label><input type="radio" name="u5g3" value="B"> B. becoming</label><br>
+                <label><input type="radio" name="u5g3" value="C"> C. has become</label><br>
+                <label><input type="radio" name="u5g3" value="D"> D. have become</label>
+
+                <p><b>4.</b> How long ________ climate change?</p>
+                <label><input type="radio" name="u5g4" value="A"> A. have scientists been studying</label><br>
+                <label><input type="radio" name="u5g4" value="B"> B. scientists study</label><br>
+                <label><input type="radio" name="u5g4" value="C"> C. has scientists studied</label><br>
+                <label><input type="radio" name="u5g4" value="D"> D. are scientists studying</label>
+
+                <p><b>5.</b> She ________ three articles about global warming so far.</p>
+                <label><input type="radio" name="u5g5" value="A"> A. writes</label><br>
+                <label><input type="radio" name="u5g5" value="B"> B. has written</label><br>
+                <label><input type="radio" name="u5g5" value="C"> C. have been writing</label><br>
+                <label><input type="radio" name="u5g5" value="D"> D. writing</label>
+
+                <button class="start-btn" onclick="checkUnit5Grammar()">Check Answers</button>
+                <div id="u5-grammar-result"></div>
+            </div>
+        `;
+    }
+    else if (section === "reading") {
+
+        lessonContent = `
+            <h2 class="section-title">📖 Reading – Global Warming</h2>
+
+            <div class="card">
+                <h3>🌍 Understanding Global Warming</h3>
+
+                <p>Global warming is one of the biggest environmental challenges facing our planet. It refers to the gradual increase in the Earth's average temperature.</p>
+
+                <p>One of its main causes is the release of greenhouse gases, especially carbon dioxide. These gases come from burning fossil fuels, cutting down forests and some industrial activities.</p>
+
+                <p>Global warming has many serious effects. It causes rising sea levels, melting ice, extreme weather and changes to natural ecosystems. These effects can threaten animals, plants and human communities.</p>
+
+                <p>However, everyone can help reduce global warming. We can save electricity, use public transport, plant trees and choose renewable energy. Small actions can make a positive difference when many people work together.</p>
+            </div>
+
+            <div class="card">
+                <h3>❓ Reading Comprehension</h3>
+
+                <p><b>1. What does global warming refer to?</b></p>
+                <label><input type="radio" name="u5r1" value="A"> A. A decrease in Earth's temperature</label><br>
+                <label><input type="radio" name="u5r1" value="B"> B. An increase in Earth's average temperature</label><br>
+                <label><input type="radio" name="u5r1" value="C"> C. A change in ocean colour</label>
+
+                <p><b>2. Which gas is mentioned as a major greenhouse gas?</b></p>
+                <label><input type="radio" name="u5r2" value="A"> A. Oxygen</label><br>
+                <label><input type="radio" name="u5r2" value="B"> B. Hydrogen</label><br>
+                <label><input type="radio" name="u5r2" value="C"> C. Carbon dioxide</label>
+
+                <p><b>3. Which is an effect of global warming?</b></p>
+                <label><input type="radio" name="u5r3" value="A"> A. Rising sea levels</label><br>
+                <label><input type="radio" name="u5r3" value="B"> B. Lower greenhouse gas emissions</label><br>
+                <label><input type="radio" name="u5r3" value="C"> C. More forests everywhere</label>
+
+                <p><b>4. Which action can help reduce global warming?</b></p>
+                <label><input type="radio" name="u5r4" value="A"> A. Wasting electricity</label><br>
+                <label><input type="radio" name="u5r4" value="B"> B. Cutting down more trees</label><br>
+                <label><input type="radio" name="u5r4" value="C"> C. Using public transport</label>
+
+                <button class="start-btn" onclick="checkUnit5Reading()">Check Answers</button>
+                <div id="u5-reading-result"></div>
+            </div>
+        `;
+    }
+} else if (number === 3) {
+
+    if (section === "overview") {
+        lessonContent = `
+            <h2 class="section-title">🏙️ Unit 3 – Cities of the Future</h2>
+            <div class="card">
+                <h3>🌆 Welcome to Cities of the Future!</h3>
+                <p>In the future, cities may become smarter, greener and more sustainable. Technology will help people live more comfortably and protect the environment.</p>
+                <p>Smart cities use modern technology to improve transportation, healthcare, education and public services.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Learning Objectives</h3>
+                <ul>
+                    <li>Learn vocabulary about cities of the future.</li>
+                    <li>Practise linking sounds in connected speech.</li>
+                    <li>Understand stative verbs and linking verbs.</li>
+                    <li>Read about the development of future cities.</li>
+                </ul>
+            </div>
+              `;
+    } else if (section === "vocabulary") {
+        const words = [
+    ["city dweller", "n", "/ˈsɪti ˌdwelə/", "cư dân thành phố", "Many city dwellers use public transport."],
+    ["impact", "n, v", "/ˈɪmpækt/", "tác động, ảnh hưởng", "Technology has a positive impact on our lives."],
+    ["infrastructure", "n", "/ˈɪnfrəstrʌktʃə/", "cơ sở hạ tầng", "The city needs better infrastructure."],
+    ["public transport", "n", "/ˌpʌblɪk ˈtrænspɔːt/", "phương tiện giao thông công cộng", "Public transport helps reduce traffic."],
+    ["traffic jam", "n", "/ˈtræfɪk dʒæm/", "tình trạng tắc đường", "There are fewer traffic jams in this area."],
+    ["carbon footprint", "n", "/ˌkɑːbən ˈfʊtprɪnt/", "lượng khí thải carbon của một người hoặc hoạt động", "Cycling can reduce your carbon footprint."],
+    ["high-rise building", "n", "/ˌhaɪ raɪz ˈbɪldɪŋ/", "tòa nhà cao tầng", "Many people live in high-rise buildings."],
+    ["urban", "adj", "/ˈɜːbən/", "thuộc đô thị", "Urban areas are often crowded."],
+    ["urbanisation", "n", "/ˌɜːbənaɪˈzeɪʃn/", "sự đô thị hóa", "Urbanisation changes the way people live."],
+    ["liveable", "adj", "/ˈlɪvəbl/", "đáng sống", "A good city should be clean and liveable."],
+    ["sensor", "n", "/ˈsensə/", "cảm biến", "Sensors can control street lights."],
+    ["smart city", "n", "/ˌsmɑːt ˈsɪti/", "thành phố thông minh", "A smart city uses modern technology."],
+    ["efficient", "adj", "/ɪˈfɪʃnt/", "có hiệu quả", "Smart systems make transport more efficient."],
+    ["pedestrian", "n", "/pəˈdestriən/", "người đi bộ", "Pedestrians should use the crossing."],
+    ["privacy", "n", "/ˈprɪvəsi/", "sự riêng tư", "People are concerned about online privacy."],
+    ["facility", "n", "/fəˈsɪləti/", "cơ sở vật chất, tiện ích", "The city has modern medical facilities."]
+];
+
+        lessonContent = `
+    <h2 class="section-title">📚 Vocabulary – Cities of the Future</h2>
+    <div class="cards">
+        ${words.map((word, i) => `
+            <div class="card">
+                <h3>${i + 1}. ${word[0].charAt(0).toUpperCase() + word[0].slice(1)}</h3>
+                <p><b>Word class:</b> ${word[1]}</p>
+                <p>
+                    🔊 ${word[2]}
+                    <button class="start-btn"
+                        onclick="speakWord('${word[0]}')">
+                        Listen 🔊
+                    </button>
+                </p>
+                <p><b>Meaning:</b> ${word[3]}</p>
+                <p><i>${word[4]}</i></p>
+            </div>
+        `).join("")}
+    </div>
+`;
+    } else if (section === "pronunciation") {
+        lessonContent = `
+            <h2 class="section-title">🔊 Pronunciation – Linking Sounds</h2>
+
+            <div class="card">
+                <h3>📖 Theory: Linking final consonants to initial vowels</h3>
+                <p>When a word ends in a consonant and the next word begins with a vowel, we often link the two sounds together.</p>
+                <p><b>Examples:</b></p>
+                <ul>
+                    <li>live_in → /lɪvɪn/</li>
+                    <li>cities_are → /ˈsɪtizɑː/</li>
+                    <li>walk_across → /wɔːkəˈkrɒs/</li>
+                    <li>an_urban area → the final consonant links to the next vowel</li>
+                </ul>
+                <p><b>Tip:</b> Try to pronounce the words smoothly without pausing between them.</p>
+            </div>
+
+            <div class="card">
+                <h3>✏️ Practice: Choose the correct answer</h3>
+
+                <p><b>Question 1.</b> Which phrase contains linking sounds?</p>
+                <label><input type="radio" name="u3p1" value="A"> A. smart city</label><br>
+                <label><input type="radio" name="u3p1" value="B"> B. live in</label><br>
+                <label><input type="radio" name="u3p1" value="C"> C. green space</label>
+
+                <p><b>Question 2.</b> What happens when a consonant is followed by a vowel?</p>
+                <label><input type="radio" name="u3p2" value="A"> A. The two sounds are linked.</label><br>
+                <label><input type="radio" name="u3p2" value="B"> B. The first sound disappears.</label><br>
+                <label><input type="radio" name="u3p2" value="C"> C. We always pause between the words.</label>
+
+                <p><b>Question 3.</b> Which phrase has a consonant-to-vowel link?</p>
+                <label><input type="radio" name="u3p3" value="A"> A. walk across</label><br>
+                <label><input type="radio" name="u3p3" value="B"> B. tall buildings</label><br>
+                <label><input type="radio" name="u3p3" value="C"> C. green parks</label>
+
+                <p><b>Question 4.</b> Which phrase should be pronounced smoothly as connected speech?</p>
+                <label><input type="radio" name="u3p4" value="A"> A. high-rise buildings</label><br>
+                <label><input type="radio" name="u3p4" value="B"> B. clean streets</label><br>
+                <label><input type="radio" name="u3p4" value="C"> C. an urban area</label>
+
+                <p><b>Question 5.</b> Why do we use linking sounds?</p>
+                <label><input type="radio" name="u3p5" value="A"> A. To make speech more natural and fluent.</label><br>
+                <label><input type="radio" name="u3p5" value="B"> B. To make every word separate.</label><br>
+                <label><input type="radio" name="u3p5" value="C"> C. To speak more slowly.</label>
+
+                <button class="start-btn" onclick="checkUnit3Pronunciation()">Check Answers</button>
+<button class="start-btn" onclick="openUnit(3, 'pronunciation')">Try Again</button>                
+<div id="u3p-result"></div>
+            </div>
+        `;
+    }
+
+    else if (section === "grammar") {
+        lessonContent = `
+            <h2 class="section-title">📝 Grammar – Stative Verbs & Linking Verbs</h2>
+
+            <div class="card">
+                <h3>1. Stative Verbs</h3>
+                <p>Stative verbs describe states, feelings, thoughts, senses and possession.</p>
+                <p><b>Examples:</b> know, understand, believe, love, hate, want, need, own.</p>
+                <p>Stative verbs are not normally used in continuous forms.</p>
+                <p>✅ I understand the lesson.</p>
+                <p>❌ I am understanding the lesson.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Stative Verbs in Continuous Forms</h3>
+                <p>Some verbs can be used in continuous forms when they describe an action rather than a state.</p>
+                <ul>
+                    <li>I think he is right. (opinion)</li>
+                    <li>I am thinking about my future. (considering)</li>
+                    <li>She has a car. (possession)</li>
+                    <li>She is having lunch. (activity)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3. Linking Verbs</h3>
+                <p>Linking verbs connect the subject with information that describes or identifies it.</p>
+                <p><b>Common verbs:</b> be, seem, become, look, feel, smell, taste, sound.</p>
+                <p><b>Examples:</b></p>
+                <ul>
+                    <li>The city is modern.</li>
+                    <li>The future looks bright.</li>
+                    <li>The streets seem clean.</li>
+                    <li>The food tastes delicious.</li>
+                </ul>
+                <p><b>Structure:</b> Subject + Linking Verb + Adjective / Noun</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Grammar Practice</h3>
+                <p><b>Choose the correct answer.</b></p>
+
+                <p>1. I _____ what you mean.</p>
+                <label><input type="radio" name="u3g1" value="A"> A. am understanding</label><br>
+                <label><input type="radio" name="u3g1" value="B"> B. understand</label><br>
+                <label><input type="radio" name="u3g1" value="C"> C. understanding</label><br>
+
+                <p>2. She _____ about her future at the moment.</p>
+                <label><input type="radio" name="u3g2" value="A"> A. is thinking</label><br>
+                <label><input type="radio" name="u3g2" value="B"> B. thinks</label><br>
+                <label><input type="radio" name="u3g2" value="C"> C. think</label><br>
+
+                <p>3. The new buildings _____ beautiful.</p>
+                <label><input type="radio" name="u3g3" value="A"> A. look</label><br>
+                <label><input type="radio" name="u3g3" value="B"> B. are looking</label><br>
+                <label><input type="radio" name="u3g3" value="C"> C. looks</label><br>
+
+                <p>4. This soup _____ delicious.</p>
+                <label><input type="radio" name="u3g4" value="A"> A. is tasting</label><br>
+                <label><input type="radio" name="u3g4" value="B"> B. taste</label><br>
+                <label><input type="radio" name="u3g4" value="C"> C. tastes</label><br>
+
+                <p>5. I _____ your opinion.</p>
+                <label><input type="radio" name="u3g5" value="A"> A. am not believing</label><br>
+                <label><input type="radio" name="u3g5" value="B"> B. don't believe</label><br>
+                <label><input type="radio" name="u3g5" value="C"> C. not believe</label><br>
+
+                <p>6. The city _____ more modern every year.</p>
+                <label><input type="radio" name="u3g6" value="A"> A. is becoming</label><br>
+                <label><input type="radio" name="u3g6" value="B"> B. become</label><br>
+                <label><input type="radio" name="u3g6" value="C"> C. becoming</label><br>
+
+                <p>7. Which sentence is correct?</p>
+                <label><input type="radio" name="u3g7" value="A"> A. I am knowing the answer.</label><br>
+                <label><input type="radio" name="u3g7" value="B"> B. I know the answer.</label><br>
+                <label><input type="radio" name="u3g7" value="C"> C. I knowing the answer.</label><br>
+
+                <p>8. The city sounds _____ at night.</p>
+                <label><input type="radio" name="u3g8" value="A"> A. peacefully</label><br>
+                <label><input type="radio" name="u3g8" value="B"> B. peace</label><br>
+                <label><input type="radio" name="u3g8" value="C"> C. peaceful</label><br>
+
+                <button class="start-btn" onclick="checkUnit3Grammar()">Check Answers</button>
+                <button class="start-btn" onclick="openUnit(3, 'grammar')">Try Again</button>
+                <div id="u3g-result" style="margin-top:15px;font-weight:bold;"></div>
+            </div>
+        `;
+    }
+
+    else if (section === "reading") {
+        lessonContent = `
+            <h2 class="section-title">📖 Reading – Cities of the Future</h2>
+
+            <div class="card">
+                <h3>1. Read the passage</h3>
+                <p>Cities of the future will be smarter, greener and more sustainable. Thanks to modern technology, people's lives may become easier and more comfortable.</p>
+
+                <p>Smart homes will use artificial intelligence to control lights, air conditioners and other devices. This technology can help people save energy and time.</p>
+
+                <p>In addition, future cities may have more green spaces, parks and public transport systems. Electric buses and self-driving cars could help reduce air pollution and traffic jams.</p>
+
+                <p>However, future cities may also face challenges. They will need to protect people's personal information and make sure that everyone can benefit from new technology.</p>
+
+                <p>With good planning and responsible use of technology, cities of the future can become better places to live.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Vocabulary in context</h3>
+                <ul>
+                    <li><b>sustainable:</b> bền vững</li>
+                    <li><b>artificial intelligence:</b> trí tuệ nhân tạo</li>
+                    <li><b>device:</b> thiết bị</li>
+                    <li><b>green spaces:</b> không gian xanh</li>
+                    <li><b>air pollution:</b> ô nhiễm không khí</li>
+                    <li><b>challenge:</b> thách thức</li>
+                    <li><b>personal information:</b> thông tin cá nhân</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3. Reading Practice</h3>
+                <p><b>Read the passage and choose the best answer.</b></p>
+
+                <p>1. What will cities of the future be like?</p>
+                <label><input type="radio" name="u3r1" value="A"> A. Less developed</label><br>
+                <label><input type="radio" name="u3r1" value="B"> B. Smarter, greener and more sustainable</label><br>
+                <label><input type="radio" name="u3r1" value="C"> C. Without technology</label><br>
+
+                <p>2. What can smart homes use to control devices?</p>
+                <label><input type="radio" name="u3r2" value="A"> A. Artificial intelligence</label><br>
+                <label><input type="radio" name="u3r2" value="B"> B. Traditional machines only</label><br>
+                <label><input type="radio" name="u3r2" value="C"> C. Human drivers</label><br>
+
+                <p>3. How can electric buses help cities?</p>
+                <label><input type="radio" name="u3r3" value="A"> A. Increase traffic jams</label><br>
+                <label><input type="radio" name="u3r3" value="B"> B. Increase air pollution</label><br>
+                <label><input type="radio" name="u3r3" value="C"> C. Reduce air pollution</label><br>
+
+                <p>4. What is one challenge for future cities?</p>
+                <label><input type="radio" name="u3r4" value="A"> A. Having too many parks</label><br>
+                <label><input type="radio" name="u3r4" value="B"> B. Protecting personal information</label><br>
+                <label><input type="radio" name="u3r4" value="C"> C. Having no public transport</label><br>
+
+                <p>5. What is the main idea of the passage?</p>
+                <label><input type="radio" name="u3r5" value="A"> A. Future cities can improve people's lives but also face challenges</label><br>
+                <label><input type="radio" name="u3r5" value="B"> B. Technology should be avoided</label><br>
+                <label><input type="radio" name="u3r5" value="C"> C. Future cities will have no problems</label><br>
+
+                <button class="start-btn" onclick="checkUnit3Reading()">Check Answers</button>
+                <button class="start-btn" onclick="openUnit(3, 'reading')">Try Again</button>
+
+                <div id="u3r-result" style="margin-top:15px;font-weight:bold;"></div>
+            </div>
+        `;
+    }
+
+
+
+
+       } else if (number === 2) {
+    if (section === "vocabulary") {
+
+            const words = [
+                ["adapt", "v", "/əˈdæpt/", "thích nghi, thay đổi cho phù hợp", "Young people must adapt to changes."],
+                ["argument", "n", "/ˈɑːɡjumənt/", "cuộc tranh cãi", "They had an argument about money."],
+                ["characteristic", "n", "/ˌkærəktəˈrɪstɪk/", "đặc điểm, đặc tính", "Honesty is an important characteristic."],
+                ["conflict", "n", "/ˈkɒnflɪkt/", "sự xung đột, va chạm", "There is a conflict between generations."],
+                ["curious", "adj", "/ˈkjʊəriəs/", "tò mò, muốn tìm hiểu", "Children are naturally curious."],
+                ["digital native", "n", "/ˌdɪdʒɪtl ˈneɪtɪv/", "người lớn lên trong thời đại công nghệ số", "Teenagers are digital natives."],
+                ["experience", "n, v", "/ɪkˈspɪəriəns/", "trải nghiệm, kinh nghiệm", "Parents have more life experience."],
+                ["extended family", "n", "/ɪkˌstendɪd ˈfæməli/", "gia đình nhiều thế hệ", "I live with my extended family."],
+                ["freedom", "n", "/ˈfriːdəm/", "sự tự do", "Teenagers want more freedom."],
+                ["generation gap", "n", "/ˌdʒenəˈreɪʃn ɡæp/", "khoảng cách thế hệ", "The generation gap can cause disagreements."],
+                ["hire", "v", "/ˈhaɪə/", "thuê người làm", "The company will hire new workers."],
+                ["honesty", "n", "/ˈɒnəsti/", "tính trung thực", "Honesty is important in a family."],
+                ["individualism", "n", "/ˌɪndɪˈvɪdʒuəlɪzəm/", "chủ nghĩa cá nhân", "Individualism is valued by some young people."],
+                ["influence", "v", "/ˈɪnfluəns/", "gây ảnh hưởng", "Parents influence their children's decisions."],
+                ["limit", "v", "/ˈlɪmɪt/", "giới hạn, hạn chế", "Parents should limit screen time."],
+                ["nuclear family", "n", "/ˈnjuːkliə ˈfæməli/", "gia đình hạt nhân", "A nuclear family usually has parents and children."],
+                ["screen time", "n", "/ˈskriːn taɪm/", "thời gian sử dụng thiết bị điện tử", "We should reduce our screen time."],
+                ["social media", "n", "/ˌsəʊʃl ˈmiːdiə/", "phương tiện truyền thông mạng xã hội", "Teenagers often use social media."],
+                ["value", "n, v", "/ˈvæljuː/", "giá trị; coi trọng", "Families have different values."],
+                ["view", "n", "/vjuː/", "quan điểm", "Parents and children may have different views."]
+            ];
+
+            lessonContent = `
+                <h2 class="section-title">📚 Vocabulary – The Generation Gap</h2>
+                <div class="cards">
+                    ${words.map((word, i) => `
+                        <div class="card">
+                            <h3>${i + 1}. ${word[0].charAt(0).toUpperCase() + word[0].slice(1)}</h3>
+                            <p><b>Word class:</b> ${word[1]}</p>
+                            <p>
+    🔊 ${word[2]}
+    <button class="start-btn"
+        onclick="speakWord('${word[0]}')">
+        Listen 🔊
+    </button>
+</p>
+                            <p><b>Meaning:</b> ${word[3]}</p>
+                            <p><i>${word[4]}</i></p>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+
+                } else if (number === 2 && section === "overview") {
+
+            lessonContent = `
+                <h2 class="section-title">🌱 Unit 2 – The Generation Gap</h2>
+
+                <div class="card">
+                    <h3>📖 About this Unit</h3>
+                    <p>
+                        Learn about differences between generations,
+                        family relationships and opinions between parents
+                        and teenagers.
+                    </p>
+                </div>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h3>Vocabulary</h3>
+                        <p>Words about generational differences.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🔊</div>
+                        <h3>Pronunciation</h3>
+                        <p>Contracted forms.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">📝</div>
+                        <h3>Grammar</h3>
+                        <p>Must, have to and should.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">📖</div>
+                        <h3>Reading</h3>
+                        <p>The generation gap.</p>
+                    </div>
+                </div>
+            `;
+
+               } else if (section === "pronunciation") {
+
+            lessonContent = `
+                <h2 class="section-title">🔊 Pronunciation – Contracted Forms</h2>
+
+                <div class="card">
+                    <h3>1. What are contracted forms?</h3>
+                    <p>Contracted forms are shortened forms of words. They are common in everyday spoken English.</p>
+
+                    <p><b>Examples:</b></p>
+                    <ul>
+                        <li>I am → I'm</li>
+                        <li>You are → You're</li>
+                        <li>He is → He's</li>
+                        <li>We have → We've</li>
+                        <li>Do not → Don't</li>
+                        <li>Cannot → Can't</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>2. Listen and practise</h3>
+                    <p><i>I'm a student.</i></p>
+                    <button class="start-btn" onclick="speakWord('I am a student')">🔊 Listen</button>
+
+                    <p><i>She's my sister.</i></p>
+                   <button class="start-btn" onclick="speakWord(&quot;She's my sister&quot;)">🔊 Listen</button>
+
+                    <p><i>We don't agree.</i></p>
+                    <button class="start-btn" onclick="speakWord(&quot;We don't agree&quot;)">🔊 Listen</button>
+
+                    <p><i>I've finished my homework.</i></p>
+                   <button class="start-btn" onclick="speakWord(&quot;I've finished my homework&quot;)">🔊 Listen</button>
+
+                <div class="card">
+                    <h3>💡 Remember!</h3>
+                    <p>Contracted forms are often used in informal conversations. In formal writing, full forms are usually preferred.</p>
+                </div>
+
+                <h2 class="section-title">🎯 Pronunciation Practice</h2>
+
+                <div class="card">
+                    <h3>Choose the correct answer</h3>
+
+                    <p><b>1. What is the contracted form of "I am"?</b></p>
+                    <label><input type="radio" name="u2p1" value="A"> A. I'm</label><br>
+                    <label><input type="radio" name="u2p1" value="B"> B. I is</label><br>
+                    <label><input type="radio" name="u2p1" value="C"> C. I be</label><br>
+
+                    <p><b>2. "Don't" is the contracted form of...</b></p>
+                    <label><input type="radio" name="u2p2" value="A"> A. Does not</label><br>
+                    <label><input type="radio" name="u2p2" value="B"> B. Do not</label><br>
+                    <label><input type="radio" name="u2p2" value="C"> C. Did not</label><br>
+
+                    <p><b>3. What is the contracted form of "We have"?</b></p>
+                    <label><input type="radio" name="u2p3" value="A"> A. We've</label><br>
+                    <label><input type="radio" name="u2p3" value="B"> B. We's</label><br>
+                    <label><input type="radio" name="u2p3" value="C"> C. We'd</label><br>
+
+                    <p><b>4. Which one is a contracted form?</b></p>
+                    <label><input type="radio" name="u2p4" value="A"> A. They are</label><br>
+                    <label><input type="radio" name="u2p4" value="B"> B. She is</label><br>
+                    <label><input type="radio" name="u2p4" value="C"> C. She's</label><br>
+
+                    <p><b>5. What is the full form of "can't"?</b></p>
+                    <label><input type="radio" name="u2p5" value="A"> A. Cannot</label><br>
+                    <label><input type="radio" name="u2p5" value="B"> B. Could not</label><br>
+                    <label><input type="radio" name="u2p5" value="C"> C. Should not</label><br>
+
+                    <button class="start-btn" onclick="checkUnit2Pronunciation()">Check Answers</button>
+                    <button class="start-btn" onclick="openUnit(2, 'pronunciation')">Try Again</button>
+
+                    <div id="u2p-result" style="margin-top:15px;font-weight:bold;"></div>
+                </div>
+            `;
+
+        } else if (section === "grammar") {
+            lessonContent = `
+                <h2 class="section-title">📝 Grammar – Modal Verbs</h2>
+                <div class="card">
+                    <h3>1. MUST – HAVE TO – SHOULD</h3>
+                    <p>Modal verbs are used to express obligation, necessity and advice.</p>
+
+                    <h4>🔹 MUST</h4>
+                    <p>Used to express strong obligation or personal rules.</p>
+                    <p><b>Example:</b> You must respect your parents.</p>
+
+                    <h4>🔹 HAVE TO</h4>
+                    <p>Used to express necessity or obligations, often because of rules or circumstances.</p>
+                    <p><b>Example:</b> I have to help my parents with housework.</p>
+
+                    <h4>🔹 SHOULD</h4>
+                    <p>Used to give advice or make recommendations.</p>
+                    <p><b>Example:</b> You should talk to your parents.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Structures</h3>
+
+                    <p><b>MUST:</b></p>
+                    <p>S + must + V (bare infinitive)</p>
+                    <p>Example: You must study hard.</p>
+
+                    <p><b>HAVE TO:</b></p>
+                    <p>S + have/has to + V (bare infinitive)</p>
+                    <p>Example: She has to do her homework.</p>
+
+                    <p><b>SHOULD:</b></p>
+                    <p>S + should + V (bare infinitive)</p>
+                    <p>Example: You should listen to your parents.</p>
+
+                    <p><b>Negative forms:</b></p>
+                    <ul>
+                        <li>must not (mustn't): prohibition</li>
+                        <li>do/does not have to: lack of necessity</li>
+                        <li>should not (shouldn't): advice against something</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>3. Compare the meanings</h3>
+
+                    <p>🔴 <b>Mustn't</b> = It is forbidden.</p>
+                    <p>Example: You mustn't use your phone during the exam.</p>
+
+                    <p>🟢 <b>Don't have to</b> = It is not necessary.</p>
+                    <p>Example: You don't have to come early.</p>
+
+                    <p>🔵 <b>Shouldn't</b> = It is not a good idea.</p>
+                    <p>Example: You shouldn't stay up late.</p>
+
+                    <p><b>Remember:</b> MUSTN'T and DON'T HAVE TO have different meanings!</p>
+                </div>
+                <div class="card">
+                    <h3>4. Grammar Practice</h3>
+                    <p><b>Choose the correct answer.</b></p>
+
+                    <p>1. You _____ respect your parents.</p>
+                    <label><input type="radio" name="u2g1" value="A"> A. should to</label><br>
+                    <label><input type="radio" name="u2g1" value="B"> B. should</label><br>
+                    <label><input type="radio" name="u2g1" value="C"> C. shoulds</label><br>
+
+                    <p>2. Students _____ wear uniforms at this school.</p>
+                    <label><input type="radio" name="u2g2" value="A"> A. has to</label><br>
+                    <label><input type="radio" name="u2g2" value="B"> B. have to</label><br>
+                    <label><input type="radio" name="u2g2" value="C"> C. having to</label><br>
+
+                    <p>3. You _____ use your phone during the exam. It is forbidden.</p>
+                    <label><input type="radio" name="u2g3" value="A"> A. don't have to</label><br>
+                    <label><input type="radio" name="u2g3" value="B"> B. should</label><br>
+                    <label><input type="radio" name="u2g3" value="C"> C. mustn't</label><br>
+
+                    <p>4. My sister _____ help with the housework every day.</p>
+                    <label><input type="radio" name="u2g4" value="A"> A. have to</label><br>
+                    <label><input type="radio" name="u2g4" value="B"> B. has to</label><br>
+                    <label><input type="radio" name="u2g4" value="C"> C. should to</label><br>
+
+                    <p>5. You look tired. You _____ get some rest.</p>
+                    <label><input type="radio" name="u2g5" value="A"> A. should</label><br>
+                    <label><input type="radio" name="u2g5" value="B"> B. mustn't</label><br>
+                    <label><input type="radio" name="u2g5" value="C"> C. has to</label><br>
+
+                    <button class="start-btn" onclick="checkUnit2GrammarAnswers()">Check Answers</button>
+                    <button class="start-btn" onclick="openUnit(2, 'grammar')">Try Again</button>
+
+                    <div id="u2g-result" style="margin-top:15px;font-weight:bold;"></div>
+                </div>
+                        `;
+        } else if (section === "reading") {
+            lessonContent = `
+                <h2 class="section-title">📖 Reading – The Generation Gap</h2>
+
+                <div class="card">
+                    <h3>1. Read the passage</h3>
+                    <p>Generation gaps are differences in opinions, values and lifestyles between people of different generations. They often happen between parents and teenagers.</p>
+
+                    <p>Parents may want their children to follow traditional values and obey family rules. However, teenagers often want more freedom and independence. This can sometimes lead to disagreements.</p>
+
+                    <p>For example, parents may worry about how much time their children spend on smartphones. Teenagers, on the other hand, may use their phones to study, communicate with friends and relax.</p>
+
+                    <p>To reduce the generation gap, both parents and teenagers should listen to each other, respect different opinions and try to understand one another. Good communication can help build stronger family relationships.</p>
+                </div>
+
+                <div class="card">
+                    <h3>2. Vocabulary in context</h3>
+                    <ul>
+                        <li><b>generation gap:</b> khoảng cách thế hệ</li>
+                        <li><b>values:</b> các giá trị, quan niệm</li>
+                        <li><b>independence:</b> sự độc lập</li>
+                        <li><b>disagreement:</b> sự bất đồng</li>
+                        <li><b>communicate:</b> giao tiếp</li>
+                        <li><b>relationship:</b> mối quan hệ</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>3. Reading Practice</h3>
+                    <p><b>Read the passage and choose the best answer.</b></p>
+
+                    <p>1. What is a generation gap?</p>
+                    <label><input type="radio" name="u2r1" value="A"> A. Differences between people of different generations</label><br>
+                    <label><input type="radio" name="u2r1" value="B"> B. A problem at school</label><br>
+                    <label><input type="radio" name="u2r1" value="C"> C. A type of technology</label><br>
+
+                    <p>2. What do teenagers often want?</p>
+                    <label><input type="radio" name="u2r2" value="A"> A. More family rules</label><br>
+                    <label><input type="radio" name="u2r2" value="B"> B. More freedom and independence</label><br>
+                    <label><input type="radio" name="u2r2" value="C"> C. Less communication</label><br>
+
+                    <p>3. Why do parents worry about smartphones?</p>
+                    <label><input type="radio" name="u2r3" value="A"> A. They are too expensive</label><br>
+                    <label><input type="radio" name="u2r3" value="B"> B. Teenagers never use them</label><br>
+                    <label><input type="radio" name="u2r3" value="C"> C. They worry about how much time their children spend on them</label><br>
+
+                    <p>4. What can help reduce the generation gap?</p>
+                    <label><input type="radio" name="u2r4" value="A"> A. Avoiding each other</label><br>
+                    <label><input type="radio" name="u2r4" value="B"> B. Listening and respecting different opinions</label><br>
+                    <label><input type="radio" name="u2r4" value="C"> C. Making more rules</label><br>
+
+                    <p>5. What is the main idea of the passage?</p>
+                    <label><input type="radio" name="u2r5" value="A"> A. Smartphones are dangerous</label><br>
+                    <label><input type="radio" name="u2r5" value="B"> B. Parents are always right</label><br>
+                    <label><input type="radio" name="u2r5" value="C"> C. Understanding and communication can reduce generation gaps</label><br>
+
+                    <button class="start-btn" onclick="checkUnit2ReadingAnswers()">Check Answers</button>
+                    <button class="start-btn" onclick="openUnit(2, 'reading')">Try Again</button>
+
+                    <div id="u2r-result" style="margin-top:15px;font-weight:bold;"></div>
+                </div>
+ `;
+        } else {
+            lessonContent = `
+                <div class="card">
+                    <h3>Unit 2 – The Generation Gap</h3>
+                    <p>This learning section is being prepared.</p>
+                </div>
+            `;
+        }
+    }
+ else if (section === "overview") {
+        lessonContent = `
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Vocabulary</h3>
+                    <p>Learn words about health and lifestyle.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔊</div>
+                    <h3>Pronunciation</h3>
+                    <p>Strong and weak forms of auxiliary verbs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>Grammar</h3>
+                    <p>Past Simple and Present Perfect.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Reading</h3>
+                    <p>How to live a long and healthy life.</p>
+                </div>
+            </div>
+        `;
+    }
+
+    else if (section === "vocabulary") {
+        
+const words = [
+    ["antibiotic", "/ˌæntɪbaɪˈɒtɪk/", "thuốc kháng sinh", "The doctor prescribed an antibiotic."],
+    ["bacteria", "/bækˈtɪəriə/", "vi khuẩn", "Some bacteria can cause diseases."],
+    ["balanced", "/ˈbælənst/", "cân đối, cân bằng", "We should eat a balanced diet."],
+    ["cut down on", "/ˌkʌt ˈdaʊn ɒn/", "cắt giảm", "You should cut down on sugar."],
+    ["diameter", "/daɪˈæmɪtə/", "đường kính", "Measure the diameter of the circle."],
+    ["disease", "/dɪˈziːz/", "bệnh", "Exercise can help prevent disease."],
+    ["energy", "/ˈenədʒi/", "năng lượng", "Breakfast gives us energy."],
+    ["examine", "/ɪɡˈzæmɪn/", "kiểm tra, khám sức khỏe", "The doctor will examine the patient."],
+    ["fitness", "/ˈfɪtnəs/", "sự khỏe khoắn", "Walking improves your fitness."],
+    ["food poisoning", "/ˈfuːd ˌpɔɪzənɪŋ/", "ngộ độc thức ăn", "Food poisoning can make people ill."],
+    ["germ", "/dʒɜːm/", "vi trùng", "Wash your hands to remove germs."],
+    ["give up", "/ˌɡɪv ˈʌp/", "từ bỏ", "He decided to give up smoking."],
+    ["illness", "/ˈɪlnəs/", "sự ốm đau", "She missed school because of illness."],
+    ["infection", "/ɪnˈfekʃn/", "sự lây nhiễm", "The infection needs treatment."],
+    ["ingredient", "/ɪnˈɡriːdiənt/", "thành phần, nguyên liệu", "Fruit is a healthy ingredient."],
+    ["life expectancy", "/ˈlaɪf ɪkˌspektənsi/", "tuổi thọ", "Life expectancy has increased."],
+    ["muscle", "/ˈmʌsl/", "cơ bắp", "Exercise helps build muscle."],
+    ["nutrient", "/ˈnjuːtriənt/", "chất dinh dưỡng", "Vegetables contain important nutrients."],
+    ["organism", "/ˈɔːɡənɪzəm/", "sinh vật, thực thể sống", "A bacterium is a living organism."],
+    ["press-up", "/ˈpres ʌp/", "động tác chống đẩy", "He can do ten press-ups."],
+    ["properly", "/ˈprɒpəli/", "một cách điều độ, hợp lí", "You should exercise properly."],
+    ["recipe", "/ˈresəpi/", "công thức nấu ăn", "This recipe is easy to follow."],
+    ["regular", "/ˈregjələ/", "đều đặn, thường xuyên", "Regular exercise is good for health."],
+    ["spread", "/spred/", "sự lây lan", "We should prevent the spread of disease."],
+    ["star jump", "/ˈstɑː dʒʌmp/", "động tác nhảy dang tay chân", "Star jumps are a simple exercise."],
+    ["strength", "/streŋθ/", "sức mạnh", "Exercise can improve your strength."],
+    ["suffer", "/ˈsʌfə/", "chịu đựng", "Some people suffer from allergies."],
+    ["treatment", "/ˈtriːtmənt/", "cách điều trị", "The patient needs medical treatment."],
+    ["tuberculosis", "/tjuːˌbɜːkjuˈləʊsɪs/", "bệnh lao phổi", "Tuberculosis is an infectious disease."],
+    ["virus", "/ˈvaɪrəs/", "vi-rút", "A virus can cause an infection."],
+    ["work out", "/ˌwɜːk ˈaʊt/", "tập thể dục", "I work out three times a week."]
+];
+
+        lessonContent = `
+            <h2 class="section-title">📚 Vocabulary</h2>
+            <div class="cards">
+                ${words.map((word, i) => `
+                    <div class="card">
+                        <h3>${i + 1}. ${word[0].charAt(0).toUpperCase() + word[0].slice(1)}</h3>
+                        <p>🔊 ${word[1]}</p>
+<button class="start-btn"
+    onclick="speakWord('${word[0]}')">
+    Listen 🔊
+</button>
+                        <p><b>Meaning:</b> ${word[2]}</p>
+                        <p><i>${word[3]}</i></p>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+   
+else if (section === "pronunciation") {
+    lessonContent = `
+        <h2 class="section-title">🔊 Pronunciation</h2>
+
+        <div class="card">
+            <h3>Strong and Weak Forms of Auxiliary Verbs</h3>
+
+            <p><b>Strong form:</b> The auxiliary verb is stressed and pronounced clearly.</p>
+            <p><b>Weak form:</b> The auxiliary verb is unstressed and pronounced more softly in connected speech.</p>
+
+            <hr>
+
+            <h3>1. The auxiliary verb CAN</h3>
+            <p><b>Weak form:</b> /kən/ – thường dùng trong câu khẳng định thông thường.</p>
+            <p><i>I can swim.</i></p>
+            <button class="start-btn" onclick="speakWord('I can swim')">🔊 Listen</button>
+
+            <p><b>Strong form:</b> /kæn/ – dùng khi nhấn mạnh hoặc trả lời ngắn.</p>
+            <p><i>Yes, I CAN!</i></p>
+            <button class="start-btn" onclick="speakWord('Yes, I CAN!')">🔊 Listen</button>
+
+            <hr>
+
+            <h3>2. The auxiliary verb HAVE</h3>
+            <p><b>Weak form:</b> /həv/</p>
+            <p><i>I have finished my homework.</i></p>
+            <button class="start-btn" onclick="speakWord('I have finished my homework')">🔊 Listen</button>
+
+            <p><b>Strong form:</b> /hæv/</p>
+            <p><i>Yes, I HAVE!</i></p>
+            <button class="start-btn" onclick="speakWord('Yes, I HAVE!')">🔊 Listen</button>
+
+            <hr>
+
+            <h3>3. The auxiliary verb DO</h3>
+            <p><b>Weak form:</b> /də/</p>
+            <p><i>What do you like?</i></p>
+            <button class="start-btn" onclick="speakWord('What do you like?')">🔊 Listen</button>
+
+            <p><b>Strong form:</b> /duː/</p>
+            <p><i>Yes, I DO!</i></p>
+            <button class="start-btn" onclick="speakWord('Yes, I DO!')">🔊 Listen</button>
+        </div>
+
+        <div class="card">
+            <h3>💡 Remember!</h3>
+            <ul>
+                <li>Weak forms are common in unstressed positions.</li>
+                <li>Strong forms are often used when the auxiliary verb is stressed.</li>
+                <li>Sentence stress and context help us understand pronunciation.</li>
+            </ul>
+            <p>Try listening to each example and noticing which word receives the stress.</p>
+        </div>
+
+        <h2 class="section-title">🎯 Pronunciation Practice</h2>
+
+        <div class="card">
+            <h3>Exercise 1: Choose the correct answer</h3>
+            <p><b>1. Which is the weak form of CAN?</b></p>
+            <label><input type="radio" name="p1" value="A"> A. /kæn/</label><br>
+            <label><input type="radio" name="p1" value="B"> B. /kən/</label><br>
+            <label><input type="radio" name="p1" value="C"> C. /keɪn/</label><br>
+
+            <p><b>2. Which sentence uses the strong form of CAN?</b></p>
+            <label><input type="radio" name="p2" value="A"> A. I can speak English.</label><br>
+            <label><input type="radio" name="p2" value="B"> B. She can swim.</label><br>
+            <label><input type="radio" name="p2" value="C"> C. Yes, I CAN!</label><br>
+
+            <p><b>3. When is a weak form usually used?</b></p>
+            <label><input type="radio" name="p3" value="A"> A. When the auxiliary verb is unstressed.</label><br>
+            <label><input type="radio" name="p3" value="B"> B. When the auxiliary verb is emphasized.</label><br>
+            <label><input type="radio" name="p3" value="C"> C. At the end of every sentence.</label><br>
+
+            <p><b>4. Which sentence emphasizes the auxiliary verb DO?</b></p>
+            <label><input type="radio" name="p4" value="A"> A. What do you want?</label><br>
+            <label><input type="radio" name="p4" value="B"> B. Yes, I DO!</label><br>
+            <label><input type="radio" name="p4" value="C"> C. Where do they live?</label><br>
+
+            <p><b>5. What is the main difference between strong and weak forms?</b></p>
+            <label><input type="radio" name="p5" value="A"> A. Their spelling.</label><br>
+            <label><input type="radio" name="p5" value="B"> B. Their meaning in every sentence.</label><br>
+            <label><input type="radio" name="p5" value="C"> C. Stress and pronunciation.</label><br>
+
+            <button class="start-btn" onclick="checkPronunciationAnswers()">Check Answers</button>
+            <button class="start-btn" onclick="openUnit(1, 'pronunciation')">Try Again</button>
+
+            <div id="pronunciation-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    `;
+}
+
+
+  
+else if (section === "grammar") {
+    lessonContent = `
+        <h2 class="section-title">📝 Grammar – Past Simple & Present Perfect</h2>
+
+        <div class="card">
+            <h3>1. Past Simple (Thì quá khứ đơn)</h3>
+            <p><b>Form:</b></p>
+            <p>(+) S + V2/ed</p>
+            <p>(-) S + did not + V1</p>
+            <p>(?) Did + S + V1?</p>
+            <p><b>Use:</b> Diễn tả hành động đã xảy ra và kết thúc trong quá khứ.</p>
+            <p><b>Time expressions:</b> yesterday, last week, ago, in 2020...</p>
+            <p><i>Example: I joined a sports club last year.</i></p>
+        </div>
+
+        <div class="card">
+            <h3>2. Present Perfect (Thì hiện tại hoàn thành)</h3>
+            <p><b>Form:</b></p>
+            <p>(+) S + have/has + V3/ed</p>
+            <p>(-) S + have/has + not + V3/ed</p>
+            <p>(?) Have/Has + S + V3/ed?</p>
+            <p><b>Use:</b> Diễn tả trải nghiệm hoặc hành động trong quá khứ có liên hệ với hiện tại.</p>
+            <p><b>Time expressions:</b> since, for, just, already, yet, ever, never...</p>
+            <p><i>Example: I have joined a sports club.</i></p>
+        </div>
+
+        <div class="card">
+            <h3>3. How to distinguish them?</h3>
+            <p><b>Past Simple:</b> Thời điểm trong quá khứ đã kết thúc.</p>
+            <p><i>She visited Da Lat last summer.</i></p>
+            <hr>
+            <p><b>Present Perfect:</b> Không nhấn mạnh thời điểm đã kết thúc; chú trọng trải nghiệm hoặc kết quả liên quan đến hiện tại.</p>
+            <p><i>She has visited Da Lat three times.</i></p>
+            <p>💡 Remember: Không dùng Present Perfect với thời gian quá khứ đã kết thúc như yesterday hoặc last year.</p>
+        </div>
+
+        <h2 class="section-title">🎯 Grammar Practice</h2>
+        <div class="card">
+            <h3>Exercise 1: Choose the correct answer</h3>
+            <p>Choose A, B, C or D.</p>
+
+            <p><b>1. I ______ breakfast at 7 a.m. yesterday.</b></p>
+            <label><input type="radio" name="g1" value="A"> A. have</label><br>
+            <label><input type="radio" name="g1" value="B"> B. had</label><br>
+            <label><input type="radio" name="g1" value="C"> C. has</label><br>
+            <label><input type="radio" name="g1" value="D"> D. having</label>
+
+            <p><b>2. She ______ English for five years.</b></p>
+            <label><input type="radio" name="g2" value="A"> A. studied</label><br>
+            <label><input type="radio" name="g2" value="B"> B. study</label><br>
+            <label><input type="radio" name="g2" value="C"> C. has studied</label><br>
+            <label><input type="radio" name="g2" value="D"> D. studying</label>
+
+            <p><b>3. They ______ to the gym last Sunday.</b></p>
+            <label><input type="radio" name="g3" value="A"> A. have gone</label><br>
+            <label><input type="radio" name="g3" value="B"> B. go</label><br>
+            <label><input type="radio" name="g3" value="C"> C. has gone</label><br>
+            <label><input type="radio" name="g3" value="D"> D. went</label>
+
+            <p><b>4. He has ______ eaten lunch.</b></p>
+            <label><input type="radio" name="g4" value="A"> A. already</label><br>
+            <label><input type="radio" name="g4" value="B"> B. yesterday</label><br>
+            <label><input type="radio" name="g4" value="C"> C. ago</label><br>
+            <label><input type="radio" name="g4" value="D"> D. last week</label>
+
+            <p><b>5. ______ you ever tried yoga?</b></p>
+            <label><input type="radio" name="g5" value="A"> A. Did</label><br>
+            <label><input type="radio" name="g5" value="B"> B. Do</label><br>
+            <label><input type="radio" name="g5" value="C"> C. Have</label><br>
+            <label><input type="radio" name="g5" value="D"> D. Has</label>
+
+            <button class="start-btn" onclick="checkGrammarAnswers()">Check Answers</button>
+            <button class="start-btn" onclick="openUnit(1, 'grammar')">Try Again</button>
+            <div id="grammar-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    `;
+}
+
+
+    
+else if (section === "reading") {
+    lessonContent = `
+        <h2 class="section-title">📖 Reading – A Long and Healthy Life</h2>
+
+        <div class="card">
+            <h3>How to Live a Long and Healthy Life</h3>
+
+            <p>
+                Living a long and healthy life does not mean making
+                big changes overnight. Small daily habits can make
+                a difference. First, people should eat a balanced
+                diet with different kinds of food. Fresh fruit,
+                vegetables and other nutritious ingredients provide
+                the nutrients our bodies need.
+            </p>
+
+            <p>
+                Second, regular physical activity is important.
+                Walking, cycling or playing a sport can help people
+                stay active. However, it is also necessary to get
+                enough rest. Teenagers should have a regular sleep
+                schedule so that they feel ready for the next day.
+            </p>
+
+            <p>
+                Finally, people should take care of their mental
+                health. Spending time with family and friends,
+                enjoying hobbies and managing stress can improve
+                their well-being. A healthy lifestyle is not about
+                being perfect. It is about building good habits
+                and keeping them over time.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Key Vocabulary</h3>
+            <ul>
+                <li><b>Balanced diet</b> – chế độ ăn cân bằng</li>
+                <li><b>Nutritious</b> – bổ dưỡng</li>
+                <li><b>Ingredient</b> – nguyên liệu</li>
+                <li><b>Nutrient</b> – chất dinh dưỡng</li>
+                <li><b>Physical activity</b> – hoạt động thể chất</li>
+                <li><b>Sleep schedule</b> – lịch trình ngủ</li>
+                <li><b>Mental health</b> – sức khỏe tinh thần</li>
+                <li><b>Well-being</b> – trạng thái khỏe mạnh, hạnh phúc</li>
+                <li><b>Manage stress</b> – kiểm soát căng thẳng</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Reading Comprehension</h3>
+            <p>Read the passage and choose the best answer.</p>
+
+            <p><b>1. What is the main idea of the passage?</b></p>
+            <label><input type="radio" name="r1" value="A"> A. How to become a professional athlete</label><br>
+            <label><input type="radio" name="r1" value="B"> B. Ways to build a healthy lifestyle</label><br>
+            <label><input type="radio" name="r1" value="C"> C. The importance of studying hard</label><br>
+            <label><input type="radio" name="r1" value="D"> D. Different kinds of sports</label>
+
+            <p><b>2. What does a balanced diet provide?</b></p>
+            <label><input type="radio" name="r2" value="A"> A. Only energy drinks</label><br>
+            <label><input type="radio" name="r2" value="B"> B. More screen time</label><br>
+            <label><input type="radio" name="r2" value="C"> C. The nutrients our bodies need</label><br>
+            <label><input type="radio" name="r2" value="D"> D. Less time to rest</label>
+
+            <p><b>3. Which activity is mentioned in the passage?</b></p>
+            <label><input type="radio" name="r3" value="A"> A. Cycling</label><br>
+            <label><input type="radio" name="r3" value="B"> B. Shopping</label><br>
+            <label><input type="radio" name="r3" value="C"> C. Watching television</label><br>
+            <label><input type="radio" name="r3" value="D"> D. Playing computer games</label>
+
+            <p><b>4. Why should teenagers have a regular sleep schedule?</b></p>
+            <label><input type="radio" name="r4" value="A"> A. To avoid doing homework</label><br>
+            <label><input type="radio" name="r4" value="B"> B. To spend more time online</label><br>
+            <label><input type="radio" name="r4" value="C"> C. To become professional athletes</label><br>
+            <label><input type="radio" name="r4" value="D"> D. To feel ready for the next day</label>
+
+            <p><b>5. According to the passage, a healthy lifestyle is about ______.</b></p>
+            <label><input type="radio" name="r5" value="A"> A. being perfect every day</label><br>
+            <label><input type="radio" name="r5" value="B"> B. building good habits over time</label><br>
+            <label><input type="radio" name="r5" value="C"> C. doing exercise all day</label><br>
+            <label><input type="radio" name="r5" value="D"> D. avoiding all kinds of stress</label>
+
+            <button class="start-btn" onclick="checkReadingAnswers()">
+                Check Answers
+            </button>
+
+            <button class="start-btn" onclick="openUnit(1, 'reading')">
+                Try Again
+            </button>
+
+            <div id="reading-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+
+        <div class="card">
+            <h3>💡 Reading Skills</h3>
+            <p><b>1. Skimming:</b> Read quickly to understand the main idea.</p>
+            <p><b>2. Scanning:</b> Look for specific information such as names, numbers or details.</p>
+            <p><b>3. Guessing meaning:</b> Use the context to understand unfamiliar words.</p>
+        </div>
+    `;
+}
+
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>📚 Unit ${number}</h2>
+                <p>${title}</p>
+                <p>Global Success · Grade 11</p>
+            </div>
+            <div class="ai-box">🤖</div>
+        </section>
+
+        <button class="start-btn" onclick="showPage('lessons')">
+            ← Back to Lessons
+        </button>
+        <button class="start-btn"
+            onclick="markUnitCompleted(${number})">
+            ✅ Mark as Completed
+        </button>
+        <h2 class="section-title">🌱 Learning Sections</h2>
+
+        <div class="cards">
+            <button class="start-btn" onclick="openUnit(${number}, 'overview')">Overview</button>
+            <button class="start-btn" onclick="openUnit(${number}, 'vocabulary')">Vocabulary</button>
+            <button class="start-btn" onclick="openUnit(${number}, 'pronunciation')">Pronunciation</button>
+            <button class="start-btn" onclick="openUnit(${number}, 'grammar')">Grammar</button>
+            <button class="start-btn" onclick="openUnit(${number}, 'reading')">Reading</button>
+        </div>
+
+        ${lessonContent}
+    `;
+}
+async function markUnitCompleted(unitNumber) {
+    const { data: { user } } =
+        await supabaseClient.auth.getUser();
+
+    if (!user) {
+        alert("Please log in first!");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("user_completed_units")
+        .upsert({
+            user_id: user.id,
+            unit_number: unitNumber
+        }, {
+            onConflict: "user_id,unit_number",
+            ignoreDuplicates: true
+        });
+
+    if (error) {
+        alert("Error: " + error.message);
+        return;
+    }
+
+    alert("Unit " + unitNumber + " completed! 🎉");
+    loadCompletedLessons();
+}
+async function loadCompletedLessons() {
+    const display = document.getElementById("lessonsDisplay");
+    if (!display) return;
+
+    const { data: { user } } =
+        await supabaseClient.auth.getUser();
+
+    if (!user) {
+        display.textContent = "0";
+        return;
+    }
+
+    const { count, error } = await supabaseClient
+        .from("user_completed_units")
+        .select("*", { count: "exact", head: true })
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.log("Lessons error:", error.message);
+        return;
+    }
+
+display.textContent = count ?? 0;
+
+const percent = Math.round(((count ?? 0) / 10) * 100);
+
+const progressFill = document.getElementById("homeProgressFill");
+const progressText = document.getElementById("homeProgressText");
+
+if (progressFill) {
+    progressFill.style.width = percent + "%";
+}
+
+if (progressText) {
+    progressText.textContent =
+        percent + "% completed — Keep going! 💪";
+}
+}
+function speakWord(word) {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(word);
+    speech.lang = "en-GB";
+    speech.rate = 0.85;
+    speech.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+    const englishVoice = voices.find(v => v.lang === "en-GB");
+
+    if (englishVoice) {
+        speech.voice = englishVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+}
+
+async function checkPronunciationAnswers() {    const answers = {
+        p1: "B",
+        p2: "C",
+        p3: "A",
+        p4: "B",
+        p5: "C"
+    };
+
+    const explanations = {
+        p1: "The weak form of CAN is /kən/.",
+        p2: "CAN is stressed in the sentence 'Yes, I CAN!'",
+        p3: "Weak forms are usually used in unstressed positions.",
+        p4: "DO is emphasized in 'Yes, I DO!'",
+        p5: "Strong and weak forms differ mainly in stress and pronunciation."
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "p" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct! " +
+                explanations[question] + "</p>";
+        } else {
+            feedback += "<p>❌ Question " + i + ": Correct answer: " +
+                answers[question] + ". " + explanations[question] + "</p>";
+        }
+    }
+
+    document.getElementById("pronunciation-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+if (user) {
+    const { data, error } =
+        await supabaseClient.rpc("record_study_activity");
+alert("Pronunciation function is running!");
+    if (error) {
+        alert("Pronunciation error: " + error.message);
+    } else {
+        document.getElementById("pronunciation-result").innerHTML +=
+            "<p>🔥 Streak: " + data.streak +
+            " days | 🧊 Freeze: " + data.freeze_count + "</p>";
+    }
+}
+}
+
+function checkUnit2Pronunciation() {
+    const answers = {
+        u2p1: "A",
+        u2p2: "B",
+        u2p3: "A",
+        u2p4: "C",
+        u2p5: "A"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "u2p" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u2p-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+}
+function checkUnit2ReadingAnswers() {
+    const answers = {
+        u2r1: "A",
+        u2r2: "B",
+        u2r3: "C",
+        u2r4: "B",
+        u2r5: "C"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "u2r" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u2r-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+}
+function checkUnit2GrammarAnswers() {
+    const answers = {
+        u2g1: "B",
+        u2g2: "B",
+        u2g3: "C",
+        u2g4: "B",
+        u2g5: "A"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "u2g" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u2g-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+}
+async function checkGrammarAnswers() {
+    const answers = {
+        g1: "B",
+        g2: "C",
+        g3: "D",
+        g4: "A",
+        g5: "C"
+    };
+
+    const explanations = {
+        g1: "Yesterday là thời gian quá khứ đã kết thúc → Past Simple.",
+        g2: "For five years diễn tả khoảng thời gian kéo dài đến hiện tại → Present Perfect.",
+        g3: "Last Sunday là thời gian quá khứ đã kết thúc → Past Simple.",
+        g4: "Already thường được dùng với Present Perfect.",
+        g5: "Ever dùng để hỏi về trải nghiệm: Have you ever...?"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "g" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Câu " + i + ": Chính xác! " +
+                explanations[question] + "</p>";
+        } else {
+            feedback += "<p>❌ Câu " + i + ": Đáp án đúng là " +
+                answers[question] + ". " + explanations[question] + "</p>";
+        }
+    }
+
+    document.getElementById("grammar-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+const { data: { user } } =
+    await supabaseClient.auth.getUser();
+alert("Pronunciation function is running!");
+
+if (user) {
+    const { data, error } =
+        await supabaseClient.rpc("record_study_activity");
+
+    if (error) {
+        console.log("Grammar Streak error:", error.message);
+    } else {
+        document.getElementById("grammar-result").innerHTML +=
+            "<p>🔥 Streak: " + data.streak +
+            " days | 🧊 Freeze: " + data.freeze_count + "</p>";
+    }
+}
+}
+
+
+function checkReadingAnswers() {
+    const answers = {
+        r1: "B",
+        r2: "C",
+        r3: "A",
+        r4: "D",
+        r5: "B"
+    };
+
+    const explanations = {
+        r1: "The passage explains different ways to build a healthy lifestyle.",
+        r2: "A balanced diet provides the nutrients our bodies need.",
+        r3: "Cycling is one of the activities mentioned.",
+        r4: "A regular sleep schedule helps teenagers feel ready for the next day.",
+        r5: "A healthy lifestyle means building good habits over time."
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "r" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct! " +
+                explanations[question] + "</p>";
+        } else {
+            feedback += "<p>❌ Question " + i + ": Correct answer: " +
+                answers[question] + ". " + explanations[question] + "</p>";
+        }
+    }
+
+    document.getElementById("reading-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+}
+
+
+function checkUnit3Pronunciation() {
+    const answers = {
+        u3p1: "B",
+        u3p2: "C",
+        u3p3: "A",
+        u3p4: "C",
+        u3p5: "B"
+    };
+
+    let score = 0;
+    let feedback = "";
+    let questionNumber = 1;
+
+    for (let i = 1; i <= 5; i++) {
+    const question = "u3p" + i;
+
+    const selected = document.querySelector(
+        'input[name="' + question + '"]:checked'
+    );
+
+    if (selected && selected.value === answers[question]) {
+        score++;
+        feedback += "<p>✅ Question " + i + ": Correct!</p>";
+    } else {
+        feedback += "<p>❌ Question " + i +
+            ": Correct answer: " + answers[question] + ".</p>";
+    }
+}
+
+    document.getElementById("u3p-result").innerHTML =
+        "Your score: " + score + "/5" + feedback;
+}
+function checkUnit3Grammar() {
+    const answers = {
+        u3g1: "B",
+        u3g2: "A",
+        u3g3: "A",
+        u3g4: "C",
+        u3g5: "B",
+        u3g6: "A",
+        u3g7: "B",
+        u3g8: "C"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    
+    for (let i = 1; i <= 8; i++) {
+        const question = "u3g" + i;
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u3g-result").innerHTML =
+        "<h3>Your score: " + score + "/8</h3>" + feedback;
+
+}
+
+function checkUnit3Reading() {
+    const answers = {
+        u3r1: "B",
+        u3r2: "A",
+        u3r3: "C",
+        u3r4: "B",
+        u3r5: "A"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ " + question + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ " + question +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u3r-result").innerHTML =
+        "Your score: " + score + "/5" + feedback;
+}
+
+function checkUnit4Grammar() {
+    const answers = {
+        u4g1: "B",
+        u4g2: "B",
+        u4g3: "B",
+        u4g4: "B",
+        u4g5: "C"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "u4g" + i;
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u4-grammar-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+    document.getElementById("u4-grammar-result").innerHTML +=
+        '<button class="start-btn" onclick="resetUnit4Grammar()">Try Again</button>';
+}
+
+function checkUnit4Reading() {
+    const answers = {
+        u4r1: "A",
+        u4r2: "B",
+        u4r3: "C",
+        u4r4: "A"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 4; i++) {
+        const question = "u4r" + i;
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u4-reading-result").innerHTML =
+        "<h3>Your score: " + score + "/4</h3>" + feedback;
+    document.getElementById("u4-reading-result").innerHTML +=
+        '<button class="start-btn" onclick="resetUnit4Reading()">Try Again</button>';
+}
+function resetUnit4Grammar() {
+    for (let i = 1; i <= 5; i++) {
+        const question = "u4g" + i;
+        document.querySelectorAll(
+            'input[name="' + question + '"]'
+        ).forEach(input => input.checked = false);
+    }
+
+    document.getElementById("u4-grammar-result").innerHTML = "";
+}
+
+function resetUnit4Reading() {
+    for (let i = 1; i <= 4; i++) {
+        const question = "u4r" + i;
+        document.querySelectorAll(
+            'input[name="' + question + '"]'
+        ).forEach(input => input.checked = false);
+    }
+
+    document.getElementById("u4-reading-result").innerHTML = "";
+}
+
+function checkUnit5Grammar() {
+    const answers = {
+        u5g1: "A",
+        u5g2: "B",
+        u5g3: "C",
+        u5g4: "A",
+        u5g5: "B"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 5; i++) {
+        const question = "u5g" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u5-grammar-result").innerHTML =
+        "<h3>Your score: " + score + "/5</h3>" + feedback;
+
+    document.getElementById("u5-grammar-result").innerHTML +=
+        '<button class="start-btn" onclick="resetUnit5Grammar()">Try Again</button>';
+}
+
+function checkUnit5Reading() {
+    const answers = {
+        u5r1: "B",
+        u5r2: "C",
+        u5r3: "A",
+        u5r4: "C"
+    };
+
+    let score = 0;
+    let feedback = "";
+
+    for (let i = 1; i <= 4; i++) {
+        const question = "u5r" + i;
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+            feedback += "<p>✅ Question " + i + ": Correct!</p>";
+        } else {
+            feedback += "<p>❌ Question " + i +
+                ": Correct answer: " + answers[question] + ".</p>";
+        }
+    }
+
+    document.getElementById("u5-reading-result").innerHTML =
+        "<h3>Your score: " + score + "/4</h3>" + feedback;
+
+    document.getElementById("u5-reading-result").innerHTML +=
+        '<button class="start-btn" onclick="resetUnit5Reading()">Try Again</button>';
+}
+
+function resetUnit5Grammar() {
+    for (let i = 1; i <= 5; i++) {
+        const question = "u5g" + i;
+        document.querySelectorAll(
+            'input[name="' + question + '"]'
+        ).forEach(input => input.checked = false);
+    }
+
+    document.getElementById("u5-grammar-result").innerHTML = "";
+}
+
+function resetUnit5Reading() {
+    for (let i = 1; i <= 4; i++) {
+        const question = "u5r" + i;
+        document.querySelectorAll(
+            'input[name="' + question + '"]'
+        ).forEach(input => input.checked = false);
+    }
+
+    document.getElementById("u5-reading-result").innerHTML = "";
+}
+function openReview(number) {
+    let content = document.getElementById("content");
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>📝 Review ${number}</h2>
+                <p>Let's review what you have learned!</p>
+            </div>
+            <div class="ai-box">✨</div>
+        </section>
+
+        <button class="start-btn" onclick="showPage('lessons')">
+            ← Back to Lessons
+        </button>
+
+        <div class="card">
+            <h3>Review ${number}</h3>
+            <p>Practice questions will be added here.</p>
+        </div>
+    `;
+}
+// ===== SMART AI ENGLISH STREAK SYSTEM =====
+
+
+// ===== SMART AI ENGLISH STREAK SYSTEM =====
+
+function getDateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function getStreakData() {
+    const saved = JSON.parse(
+        localStorage.getItem("smartAIStreak")
+    ) || {};
+
+    return {
+        current: saved.current || 0,
+        lastDate: saved.lastDate || "",
+        history: saved.history || [],
+        freezeAvailable: saved.freezeAvailable || false,
+        freezeEarned: saved.freezeEarned || false
+    };
+}
+
+function completeDailyLearning() {
+    const data = getStreakData();
+
+    const today = getDateKey();
+
+    if (data.lastDate === today) {
+        return;
+    }
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const dayBeforeYesterday = new Date();
+    dayBeforeYesterday.setDate(dayBeforeYesterday.getDate() - 2);
+
+    if (data.lastDate === getDateKey(yesterday)) {
+        data.current++;
+    } else if (
+        data.lastDate === getDateKey(dayBeforeYesterday) &&
+        data.freezeAvailable
+    ) {
+        data.freezeAvailable = false;
+        data.current++;
+    } else {
+        data.current = 1;
+    }
+
+    data.lastDate = today;
+    data.history.push(today);
+
+    if (data.current >= 7 && !data.freezeEarned) {
+        data.freezeAvailable = true;
+        data.freezeEarned = true;
+    }
+
+    localStorage.setItem(
+        "smartAIStreak",
+        JSON.stringify(data)
+    );
+}
+
+async function loadUserXP() {
+    const xpDisplay = document.getElementById("xpDisplay");
+
+    if (!xpDisplay) return;
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        xpDisplay.textContent = "0";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("user_progress")
+        .select("xp")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.log("Load XP error:", error.message);
+        return;
+    }
+
+    xpDisplay.textContent = data ? data.xp : 0;
+}
+
+async function loadHomeRanking() {
+    const display = document.getElementById("rankingDisplay");
+    if (!display) return;
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        display.textContent = "-";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("user_progress")
+        .select("user_id, xp")
+        .order("xp", { ascending: false });
+
+    if (error) {
+        console.log("Home ranking error:", error.message);
+        return;
+    }
+
+    const rank = data.findIndex(item => item.user_id === user.id);
+
+    display.textContent = rank === -1
+        ? "N/A"
+        : "#" + (rank + 1);
+}
+
+async function loadRanking() {
+    const rankingList = document.getElementById("rankingList");
+
+    if (!rankingList) return;
+
+    rankingList.innerHTML = "Loading ranking...";
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        rankingList.innerHTML = "<p>Please log in to view Ranking.</p>";
+        return;
+    }
+
+    const { data: xpData, error: xpError } = await supabaseClient
+        .from("user_progress")
+        .select("user_id, xp")
+        .order("xp", { ascending: false })
+        .limit(10);
+
+    if (xpError) {
+        rankingList.innerHTML = "<p>Could not load Ranking.</p>";
+        console.log("Ranking XP error:", xpError.message);
+        return;
+    }
+const myRank = xpData.findIndex(item => item.user_id === user.id);
+
+const rankingDisplay = document.getElementById("rankingDisplay");
+
+if (rankingDisplay) {
+    rankingDisplay.textContent = myRank === -1
+        ? "Top 10+"
+        : "#" + (myRank + 1);
+}
+    const { data: profileData, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("user_id, nickname, streak");
+
+    if (profileError) {
+        rankingList.innerHTML = "<p>Could not load learner profiles.</p>";
+        console.log("Ranking profile error:", profileError.message);
+        return;
+    }
+
+    if (!xpData || xpData.length === 0) {
+        rankingList.innerHTML = "<p>No learners yet!</p>";
+        return;
+    }
+
+    const profiles = {};
+    profileData.forEach(profile => {
+        profiles[profile.user_id] = profile;
+    });
+
+    rankingList.innerHTML = `
+        <div style="overflow-x:auto;">
+            <table style="
+                width:100%;
+                border-collapse:collapse;
+                text-align:center;
+                min-width:420px;
+            ">
+                <thead>
+                    <tr style="border-bottom:2px solid #888;">
+                        <th style="padding:12px;">Rank</th>
+                        <th style="padding:12px;">Nickname</th>
+                        <th style="padding:12px;">XP</th>
+                        <th style="padding:12px;">Streak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${xpData.map((item, index) => {
+                        const profile = profiles[item.user_id];
+                        const nickname = profile?.nickname || "Learner";
+                        const safeName = nickname.replace(/[&<>"']/g, char => ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#39;"
+                        }[char]));
+
+                        const isMe = item.user_id === user.id;
+
+                        const rankIcon = ["🥇", "🥈", "🥉"][index] || (index + 1);
+
+                        return `
+                            <tr style="
+                                border-bottom:1px solid #888;
+                                background:${isMe ? "rgba(100,150,255,0.12)" : "transparent"};
+                            ">
+                                <td style="padding:14px;">${rankIcon}</td>
+                                <td style="padding:14px;">
+                                    <b>${safeName}</b>
+                                    ${isMe ? " (You)" : ""}
+                                </td>
+                                <td style="padding:14px;">⭐ ${item.xp}</td>
+                                <td style="padding:14px;">🔥 ${profile?.streak ?? 0} days</td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+
+async function updateUserInfo() {
+    const userInfo = document.getElementById("userInfo");
+    if (!userInfo) return;
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (user) {
+        const { data: profile, error } = await supabaseClient
+            .from("profiles")
+            .select("nickname")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (error) {
+            console.log("Profile error:", error.message);
+        }
+
+        userInfo.innerHTML = `
+            <p>👋 Welcome to SMART AI ENGLISH!</p>
+            <p>Your nickname:</p>
+            <input
+                type="text"
+                id="nicknameInput"
+                placeholder="Enter your nickname"
+                value="${profile?.nickname || ""}"
+                maxlength="20"
+            >
+            <button onclick="saveNickname()">Save Nickname</button>
+            <button onclick="logoutUser()">Logout</button>
+            <p id="nicknameMessage"></p>
+        `;
+    } else {
+        userInfo.innerHTML = `
+            <p>You're not logged in.</p>
+            <button onclick="showPage('login')">Login</button>
+        `;
+       }
+}
+
+async function updateHomeStreak() {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    const streakDisplay = document.getElementById("streakDisplay");
+    if (!streakDisplay) return;
+
+    if (!user) {
+        streakDisplay.textContent = "0";
+        return;
+    }
+
+    const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("streak")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.log("Streak error:", error.message);
+        return;
+    }
+
+    streakDisplay.textContent = profile?.streak ?? 0;
+}
+
+async function saveNickname() {
+    const nickname = document.getElementById("nicknameInput").value.trim();
+    const message = document.getElementById("nicknameMessage");
+
+    if (!nickname) {
+        message.textContent = "Please enter a nickname!";
+        return;
+    }
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) return;
+
+    const { error } = await supabaseClient
+        .from("profiles")
+        .upsert({
+            user_id: user.id,
+            nickname: nickname,
+            updated_at: new Date().toISOString()
+        });
+
+    if (error) {
+        message.textContent = "Could not save nickname: " + error.message;
+        return;
+    }
+
+    message.textContent = "Nickname saved successfully! 🎉";
+}
+
+async function logoutUser() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+    }
+
+    updateUserInfo();
+    showPage("home");
+}
+async function loginUser() {
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = "Login failed: " + error.message;
+        return;
+    }
+
+    message.textContent = "Login successful! Welcome back!";
+showPage("home");
+}
+async function signupUser() {
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+    const message = document.getElementById("signupMessage");
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = "Sign up failed: " + error.message;
+        return;
+    }
+
+    message.textContent = "Account created successfully!";
+}
+function showPage(page) {
+
+    let content = document.getElementById("content");
+
+
+   if (page === "home") {
+
+    location.reload();
+
+}
+else if (page === "login") {
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>🔑 Login</h2>
+<p>Welcome back to SMART AI ENGLISH!</p>
+
+<input type="email" id="loginEmail" placeholder="Enter your email">
+
+<input type="password" id="loginPassword" placeholder="Enter your password">
+
+<button onclick="loginUser()">Login</button>
+
+<p id="loginMessage"></p>
+            </div>
+        </section>
+    `;
+
+}
+else if (page === "signup") {
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>✨ Sign up</h2>
+                <p>Create your SMART AI ENGLISH account!</p>
+
+                <input type="email" id="signupEmail" placeholder="Enter your email">
+
+                <input type="password" id="signupPassword" placeholder="Create a password">
+
+                <button onclick="signupUser()">Sign up</button>
+
+                <p id="signupMessage"></p>
+            </div>
+        </section>
+    `;
+
+}
+
+
+else if (page === "lessons") {
+
+    const units = [
+        ["A Long and Healthy Life", "🌱"],
+        ["The Generation Gap", "👨‍👩‍👧"],
+        ["Cities of the Future", "🏙️"],
+        ["ASEAN and Viet Nam", "🌏"],
+        ["Global Warming", "🌡️"],
+        ["Preserving Our Heritage", "🏛️"],
+        ["Education Options for School-leavers", "🎓"],
+        ["Becoming Independent", "🦋"],
+        ["Social Issues", "🤝"],
+        ["The Ecosystem", "🌳"]
+    ];
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>📚 Grade 11 English</h2>
+                <p>Global Success · Student Learning Center</p>
+            </div>
+            <div class="ai-box">📖</div>
+        </section>
+
+        <h2 class="section-title">📘 Course Units</h2>
+
+        <div class="cards">
+            ${units.map((unit, index) => `
+                <div class="card"
+                     onclick="openUnit(${index + 1})">
+                    <div class="card-icon">${unit[1]}</div>
+                    <h3>Unit ${index + 1}</h3>
+                    <p>${unit[0]}</p>
+                    <p style="margin-top:15px;color:#4f46e5;font-weight:bold">
+                        Explore Unit →
+                    </p>
+                </div>
+            `).join("")}
+        </div>
+
+        <h2 class="section-title" style="margin-top:30px">
+            📝 Review
+        </h2>
+
+        <div class="cards">
+            ${[1,2,3,4].map(n => `
+                <div class="card"
+                     onclick="openReview(${n})">
+                    <div class="card-icon">📝</div>
+                    <h3>Review ${n}</h3>
+                    <p>Review and practise your knowledge.</p>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+else if (page === "flashcards") {
+
+    content.innerHTML = `
+
+        <section class="hero">
+            <div class="hero-text">
+                <h2>🃏 Vocabulary Flashcards</h2>
+                <p>Learn vocabulary from Unit 1 to Unit 5!</p>
+            </div>
+            <div class="ai-box">📚</div>
+        </section>
+
+        <div class="card">
+            <h2>Choose a Unit</h2>
+            <p>Select a unit to start learning vocabulary.</p>
+
+            <div class="unit-grid">
+                <button class="start-btn" onclick="openFlashcards(1)">Unit 1</button>
+                <button class="start-btn" onclick="openFlashcards(2)">Unit 2</button>
+                <button class="start-btn" onclick="openFlashcards(3)">Unit 3</button>
+                <button class="start-btn" onclick="openFlashcards(4)">Unit 4</button>
+                <button class="start-btn" onclick="openFlashcards(5)">Unit 5</button>
+            </div>
+        </div>
+
+        <div id="flashcardArea"></div>
+
+    `;
+
+}
+    else if (page === "streak") {
+
+        content.innerHTML = `
+            <section class="hero">
+                <div class="hero-text">
+                    <h2>🔥 Learning Streak</h2>
+                    <p>Build your English learning habit every day!</p>
+                </div>
+                <div class="ai-box">🔥</div>
+            </section>
+
+            <div class="card">
+                <h2>🔥 Your Current Streak</h2>
+<p id="freezeStatus">❄️ TEST FREEZE</p>
+                <h1 id="streakCount">${getStreakData().current} Days</h1>
+                <p>Keep learning every day!</p>
+            </div>
+
+            <div class="card">
+                <h2>📅 Weekly Activity</h2>
+                <div id="streakCalendar">
+    ${getStreakData().history.map(date => `
+        <span style="display:inline-block;padding:8px;background:#dcfce7;border-radius:8px;margin:4px">
+            🔥 ${date}
+        </span>
+    `).join("")}
+</div>
+            </div>
+
+            <div class="card">
+                <h2>🏆 Achievements</h2>
+                <p>🥉 3 Days - Bronze</p>
+                <p>🥈 7 Days - Silver</p>
+                <p>🥇 14 Days - Gold</p>
+                <p>💎 30 Days - Diamond</p>
+                <p>👑 60 Days - Legendary</p>
+            </div>
+        `;
+
+       }
+    else if (page === "flashcards") {
+
+        content.innerHTML = `
+            <section class="hero">
+                <div class="hero-text">
+                    <h2>🃏 Vocabulary Flashcards</h2>
+                    <p>Learn vocabulary from Unit 1 to Unit 5!</p>
+                </div>
+                <div class="ai-box">📚</div>
+            </section>
+
+            <div class="card">
+                <h2>Choose a Unit</h2>
+                <p>Select a unit to start learning vocabulary.</p>
+                <div class="unit-grid">
+                    <button class="start-btn" onclick="openFlashcards(1)">Unit 1</button>
+                    <button class="start-btn" onclick="openFlashcards(2)">Unit 2</button>
+                    <button class="start-btn" onclick="openFlashcards(3)">Unit 3</button>
+                    <button class="start-btn" onclick="openFlashcards(4)">Unit 4</button>
+                    <button class="start-btn" onclick="openFlashcards(5)">Unit 5</button>
+                </div>
+            </div>
+
+            <div id="flashcardArea"></div>
+        `;
+
+    }
+
+else if (page === "quiz") {
+
+    content.innerHTML = `
+
+        <section class="hero">
+            <div class="hero-text">
+                <h2>🧠 English Quiz</h2>
+                <p>Choose a test and challenge your English skills!</p>
+            </div>
+            <div class="ai-box">🎯</div>
+        </section>
+
+        <div class="unit-grid">
+
+            <div class="card">
+                <h2>📚 Vocabulary Test</h2>
+                <p>Test your vocabulary knowledge from Unit 1 to Unit 5.</p>
+                <button class="start-btn" onclick="openQuiz('vocabulary')">
+                    Start Vocabulary Test
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>✏️ Grammar Test</h2>
+                <p>Practice grammar structures from Unit 1 to Unit 5.</p>
+                <button class="start-btn" onclick="openQuiz('grammar')">
+                    Start Grammar Test
+                </button>
+            </div>
+
+        </div>
+
+        <div id="quizArea"></div>
+
+    `;
+
+}
+
+  
+else if (page === "ranking") {
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>🏆 Ranking</h2>
+                <p>Top learners on SMART AI ENGLISH</p>
+                <div id="rankingList">
+                    Loading ranking...
+                </div>
+            </div>
+        </section>
+    `;
+    loadRanking();
+
+}
+else if (page === "report") {
+
+    const xp = document.getElementById("xpDisplay")?.textContent || "0";
+    const streak = document.getElementById("streakDisplay")?.textContent || "0";
+    const lessons = document.getElementById("lessonsDisplay")?.textContent || "0";
+
+    content.innerHTML = `
+        <section class="hero">
+            <div class="hero-text">
+                <h2>📊 Personal Learning Report</h2>
+                <p>Track your English learning journey!</p>
+            </div>
+            <div class="ai-box">📈</div>
+        </section>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">${xp}</div>
+                <div class="stat-name">Total XP</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-number">${streak}</div>
+                <div class="stat-name">Day Streak</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number">${lessons}</div>
+                <div class="stat-name">Completed Lessons</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Learning Goals</h2>
+            <p>Keep learning English every day!</p>
+            <p>✨ Every lesson brings you closer to your goal.</p>
+        </div>
+    `;
+}
+
+}
+
+</script>
+
+<style>
+#flashcard {
+    width: 100%;
+    max-width: 400px;
+    height: 190px;
+    margin: 25px auto;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+#flashcardInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+#flashcardInner.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 10px 25px rgba(80, 70, 150, 0.15);
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #e0e7ff, #f5eaff);
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #f5eaff, #dbeafe);
+    transform: rotateY(180deg);
+}
+
+.flashcard-face h2 {
+    font-size: 25px;
+    margin: 8px;
+    color: #30345c;
+}
+
+.flashcard-face p {
+    font-size: 15px;
+    margin: 8px;
+    color: #505575;
+}
+
+
+/* ===== SMART AI ENGLISH | MODERN DASHBOARD REDESIGN ===== */
+:root {
+  --brand: #6547ed;
+  --brand-dark: #4327b8;
+  --ink: #30236f;
+  --muted: #6f6a86;
+  --surface: rgba(255,255,255,.88);
+  --line: rgba(116,91,235,.13);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #342b58;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(204,195,255,.38), transparent 32%),
+    radial-gradient(ellipse at 92% 44%, rgba(220,211,255,.45), transparent 34%),
+    linear-gradient(145deg,#f7f6ff 0%,#f0efff 48%,#f8f7ff 100%);
+  min-height: 100vh;
+}
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 25px clamp(22px,5vw,76px) 27px;
+  background: linear-gradient(115deg,#5140df 0%,#7044ee 55%,#945cf4 100%);
+  box-shadow: 0 8px 26px rgba(82,57,190,.2);
+}
+header::before, header::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.09);
+}
+header::before { width:360px;height:360px;right:9%;top:-255px; }
+header::after { width:210px;height:210px;right:29%;bottom:-175px; }
+header h1 {
+  position:relative; z-index:1;
+  font-size:clamp(25px,3vw,35px);
+  letter-spacing:.4px;
+  font-weight:850;
+}
+header p { position:relative;z-index:1;margin-top:7px;font-size:15px;opacity:.94; }
+nav {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px clamp(14px,3vw,40px);
+  background:rgba(255,255,255,.88);
+  border-bottom:1px solid rgba(110,86,220,.1);
+  box-shadow:0 5px 20px rgba(64,49,133,.06);
+  backdrop-filter:blur(14px);
+}
+nav button {
+  min-height:44px;
+  padding:11px 19px;
+  border:1px solid rgba(111,83,226,.09);
+  border-radius:999px;
+  background:#f2f0ff;
+  color:#4e3bb0;
+  font-size:14px;
+  font-weight:700;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+nav button:hover {
+  transform:translateY(-2px);
+  color:#fff;
+  background:linear-gradient(120deg,#6248e9,#8a55f0);
+  box-shadow:0 7px 16px rgba(100,72,224,.22);
+}
+main {
+  width:min(100% - 36px,1240px);
+  max-width:1240px;
+  margin:30px auto 55px;
+  padding:0;
+}
+.hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:260px;
+  padding:clamp(28px,4vw,52px);
+  margin-bottom:23px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 88% 52%,rgba(207,197,255,.72),transparent 34%),
+    linear-gradient(115deg,rgba(255,255,255,.98),rgba(246,243,255,.95));
+  box-shadow:0 12px 32px rgba(89,69,177,.10),inset 0 1px 0 #fff;
+}
+.hero::after {
+  content:"✦  ·  ✧";
+  position:absolute;
+  z-index:-1;
+  right:4%;top:13%;
+  color:rgba(119,86,238,.2);
+  font-size:38px;
+  letter-spacing:22px;
+}
+.hero-text { max-width:690px;position:relative;z-index:1; }
+.hero h2 {
+  margin-bottom:13px;
+  color:#38227f;
+  font-size:clamp(29px,3.5vw,46px);
+  line-height:1.15;
+  letter-spacing:-1.1px;
+}
+.hero p { color:#69647d;font-size:16px;line-height:1.65; }
+#userInfo { margin-top:4px; }
+#userInfo p { font-size:14px; }
+#userInfo button {
+  border:0;background:transparent;color:#5b42d6;
+  font-weight:700;text-decoration:underline;cursor:pointer;
+}
+.start-btn {
+  margin-top:19px;
+  padding:14px 25px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#6246e9,#8750ef);
+  color:#fff;
+  font-size:15px;
+  font-weight:750;
+  box-shadow:0 7px 16px rgba(99,69,220,.23);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.start-btn:hover { transform:translateY(-2px);box-shadow:0 10px 22px rgba(99,69,220,.3); }
+.ai-box {
+  width:160px;height:160px;
+  display:grid;place-items:center;
+  flex:0 0 160px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:32px;
+  background:linear-gradient(145deg,#fff,#eeeaff);
+  color:#6846e7;
+  font-size:91px;
+  box-shadow:0 14px 30px rgba(100,75,205,.15);
+  transform:rotate(2deg);
+}
+.stats {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+  margin:0 0 23px;
+}
+.stat {
+  position:relative;
+  overflow:hidden;
+  min-height:130px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:19px 15px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:23px;
+  background:var(--surface);
+  box-shadow:0 8px 22px rgba(80,65,160,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.stat:hover { transform:translateY(-3px);box-shadow:0 12px 25px rgba(80,65,160,.13); }
+.stat::after {
+  content:"";
+  position:absolute;width:74px;height:74px;right:-25px;bottom:-32px;
+  border-radius:50%;background:rgba(132,105,239,.07);
+}
+.stat-icon { font-size:29px;line-height:1.2; }
+.stat-number { margin-top:7px;color:#5538ce;font-size:30px;line-height:1.1;font-weight:850; }
+.stat-name { margin-top:7px;color:#77718d;font-size:14px;font-weight:600; }
+.progress-box {
+  padding:23px 27px;
+  margin-bottom:28px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:24px;
+  background:var(--surface);
+  box-shadow:0 8px 22px rgba(80,65,160,.08);
+}
+.progress-box h3 { color:#4c32b4;font-size:20px;margin-bottom:17px; }
+.progress-bar { height:14px;background:#e8e4fb;border-radius:30px; }
+.progress-fill { background:linear-gradient(90deg,#6849ec,#a06af4);box-shadow:0 2px 7px rgba(103,73,229,.25); }
+.progress-text { color:#77718d;font-size:14px;font-weight:550;margin-top:12px; }
+.section-title { margin:30px 0 17px;color:#443098;font-size:23px; }
+.cards { grid-template-columns:repeat(3,minmax(0,1fr));gap:18px; }
+.card {
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:23px;
+  background:rgba(255,255,255,.9);
+  box-shadow:0 8px 22px rgba(80,65,160,.075);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:hover { transform:translateY(-4px);box-shadow:0 13px 27px rgba(80,65,160,.13); }
+.card h2,.card h3 { color:#4732a2; }
+.card p { color:#77718d;line-height:1.6; }
+.card-icon { color:#704ce4; }
+input,textarea,select {
+  border-radius:11px;
+  border:1px solid #ddd7f6;
+}
+button { font-family:inherit; }
+@media (max-width:850px) {
+  nav { justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap; }
+  nav button { flex:0 0 auto; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  main { width:calc(100% - 24px);margin:18px auto 36px; }
+  header { padding:22px 20px; }
+  nav { gap:7px;padding:10px 12px; }
+  nav button { min-height:40px;padding:9px 13px;font-size:13px; }
+  .hero { min-height:0;padding:25px 22px;border-radius:22px;gap:18px; }
+  .hero h2 { font-size:29px; }
+  .hero p { font-size:14px; }
+  .ai-box { width:92px;height:92px;flex-basis:92px;border-radius:22px;font-size:54px;padding:8px; }
+  .stats { gap:11px; }
+  .stat { min-height:112px;padding:14px 8px;border-radius:18px; }
+  .stat-number { font-size:26px; }
+  .progress-box { padding:20px 17px;border-radius:20px; }
+  .cards { grid-template-columns:1fr;gap:13px; }
+}
+
+</style>
+<script>
+const SUPABASE_URL = "https://fjwhtpjxqvdudnikqtcr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XFg7u-abFStuyrovAS9I1A_Rj6cIB5u";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+console.log("Supabase connected:", supabaseClient);
+updateUserInfo();
+loadUserXP();
+updateHomeStreak();
+loadCompletedLessons();
+loadRanking();
+loadHomeRanking();
+supabaseClient.auth.getSession().then(({ data, error }) => {
+    console.log("Auth test:", data, error);
+});
+</script>
+</body>
+</html>
